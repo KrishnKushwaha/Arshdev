@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARSH.DEV — Websites, Videos, Brands &amp; Apps</title>
+  <meta name="description"
+    content="ARSH.DEV is a creative and technical agency crafting premium websites, video edits, brand design, and mobile apps for ambitious founders in India and worldwide." />
+  <meta name="theme-color" content="#E8E4E0" />
+  <link rel="icon" href="/brand/icon.svg" type="image/svg+xml" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ARSH.DEV" />
+  <meta property="og:title" content="ARSH.DEV — Websites, Videos, Brands &amp; Apps" />
+  <meta property="og:description"
+    content="ARSH.DEV is a creative and technical agency crafting premium websites, video edits, brand design, and mobile apps for ambitious founders in India and worldwide." />
+  <meta property="og:image" content="/og.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ARSH.DEV — Websites, Videos, Brands &amp; Apps" />
+  <meta name="twitter:description"
+    content="ARSH.DEV is a creative and technical agency crafting premium websites, video edits, brand design, and mobile apps for ambitious founders in India and worldwide." />
+  <meta name="twitter:image" content="/og.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap" rel="stylesheet" />
+
+  <script>
+    // apply the saved / system theme before first paint, so there is no flash
+    (function () {
+      try {
+        var t = localStorage.getItem('arsh-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) { }
+    })();
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>

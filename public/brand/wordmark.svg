@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" width="240" height="48" fill="none">
+  <!-- ARSH.DEV Wordmark — Adaptive System Variant -->
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Onest:wght@600;700;800&amp;display=swap');
+      .brand-text {
+        font-family: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 32px;
+        letter-spacing: -0.035em;
+        dominant-baseline: central;
+      }
+      .brand-arsh {
+        font-weight: 800;
+        fill: #1A1818;
+      }
+      .brand-dot {
+        font-weight: 800;
+        fill: #B55225;
+      }
+      .brand-dev {
+        font-weight: 600;
+        fill: #1A1818;
+        opacity: 0.88;
+      }
+      @media (prefers-color-scheme: dark) {
+        .brand-arsh { fill: #E8E4E0; }
+        .brand-dot { fill: #F29668; }
+        .brand-dev { fill: #E8E4E0; opacity: 0.92; }
+      }
+    </style>
+  </defs>
+
+  <text x="6" y="24" class="brand-text">
+    <tspan class="brand-arsh">ARSH</tspan><tspan id="brand-dot" class="brand-dot" dx="1">.</tspan><tspan class="brand-dev" dx="1">DEV</tspan>
+  </text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
+  <!-- ARSH.DEV Brand Icon — Light Background Variant (#E8E4E0) -->
+  <!-- Arched Threshold Base -->
+  <line x1="6" y1="43" x2="42" y2="43" stroke="#1A1818" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Arched Door Outer Casing -->
+  <path d="M12 43V18C12 11.3726 17.3726 6 24 6C30.6274 6 36 11.3726 36 18V43" 
+        stroke="#1A1818" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- Vertical Fluted Door Panels -->
+  <path d="M18 43V13.8" stroke="#1A1818" stroke-width="1.25" stroke-opacity="0.32" stroke-linecap="round"/>
+  <path d="M24 43V8.5" stroke="#1A1818" stroke-width="1.25" stroke-opacity="0.32" stroke-linecap="round"/>
+  <path d="M30 43V13.8" stroke="#1A1818" stroke-width="1.25" stroke-opacity="0.32" stroke-linecap="round"/>
+
+  <!-- Brass Lever Handle & Backplate -->
+  <rect x="30" y="24" width="2" height="6" rx="1" fill="#C99742"/>
+  <path d="M31 25.5H35.5C36.3284 25.5 37 26.1716 37 27C37 27.8284 36.3284 28.5 35.5 28.5H31" 
+        stroke="#C99742" stroke-width="1.75" stroke-linecap="round"/>
+  <circle cx="31" cy="27" r="1.25" fill="#8C3B14"/>
+</svg>
