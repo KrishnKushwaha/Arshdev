@@ -13,8 +13,8 @@ import { BRAND, DOORS_CONFIG, ACCENT_COLORS } from '../config/brand.js';
 
 export const AGENCY = {
   name: BRAND.name,
-  email: 'kushwahakrishnakant61@gmail.com',
-  phone: '+91 00000 00000',
+  email: 'arshdevstudio@gmail.com',
+  phone: '+91 99254 79830',
   location: `${BRAND.foundedLocation} · ${BRAND.reach}`,
   socials: [
     { label: 'Instagram', href: 'https://instagram.com/' },

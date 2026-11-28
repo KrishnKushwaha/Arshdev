@@ -173,7 +173,11 @@ export default function Room({ service, onClose, animateIn = true }) {
             </p>
           </div>
 
-          <BookingForm initialService={service.tag} onSubmitted={() => {}} />
+          <BookingForm
+              service={service.label}
+              sourceRoom={`#${service.hash}`}
+              onSubmitted={() => {}}
+            />
         </div>
       </div>
     </div>

@@ -59,7 +59,7 @@ export default function EnquiryModal({ isOpen, onClose }) {
           </p>
         </div>
 
-        <BookingForm onSubmitted={() => {}} />
+        <BookingForm sourceRoom="modal" onSubmitted={() => {}} />
       </div>
     </div>
   );
