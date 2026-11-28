@@ -55,7 +55,7 @@ export default function Door({
 
   return (
     <li
-      className={`unit ${isHovered ? 'on' : ''} ${pressed ? 'press' : ''}`}
+      className={`unit ${isHovered ? 'on' : ''} ${isOpen ? 'open' : ''} ${pressed ? 'press' : ''}`}
       style={{
         '--i': index,
         '--door': `var(${service.accentVar}, ${service.accent})`,
@@ -68,7 +68,7 @@ export default function Door({
       <button
         ref={doorwayRef}
         type="button"
-        className="doorway"
+        className={`doorway ${isOpen ? 'open' : ''}`}
         aria-label={`Open the ${service.label} door`}
         aria-description={`${service.oneLiner} Click or press Enter to step inside our ${service.label} showcase.`}
         onMouseEnter={() => onHover(service)}

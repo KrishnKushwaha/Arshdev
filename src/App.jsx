@@ -15,6 +15,7 @@ import { initLenis, scrollTo } from './lib/lenis';
 
 export default function App() {
   const [activeDoorId, setActiveDoorId] = useState(null);
+  const [roomService, setRoomService] = useState(null);
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
   const [siteReady, setSiteReady] = useState(false);
 
@@ -26,14 +27,16 @@ export default function App() {
     };
   }, []);
 
-  // Hash-based deep link management (#web, #video, #graphic, #app)
+  // Hash-based deep link management (#web, #video, #graphic, #app, #marketing)
   const syncFromHash = useCallback(() => {
     const hash = window.location.hash.replace('#', '');
     const matchedService = serviceByHash(hash);
     if (matchedService) {
       setActiveDoorId(matchedService.id);
+      setRoomService(matchedService);
     } else {
       setActiveDoorId(null);
+      setRoomService(null);
     }
   }, []);
 
@@ -56,9 +59,14 @@ export default function App() {
     } catch {
       window.location.hash = s.hash;
     }
+    // Allow the 150ms lever press + 600ms spring swing (stiffness: 90, damping: 14) and light burst to play
+    setTimeout(() => {
+      setRoomService(s);
+    }, 750);
   };
 
   const handleCloseRoom = () => {
+    setRoomService(null);
     setActiveDoorId(null);
     try {
       window.history.pushState(null, '', '#works');
@@ -115,9 +123,9 @@ export default function App() {
       <BackToTop />
 
       {/* Full-screen interior Room overlay when a door is entered */}
-      {currentService && (
+      {roomService && (
         <Room
-          service={currentService}
+          service={roomService}
           onClose={handleCloseRoom}
         />
       )}

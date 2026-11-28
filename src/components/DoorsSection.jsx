@@ -118,7 +118,7 @@ export default function DoorsSection({ onSelectDoor, activeDoorId }) {
     <section
       id="works"
       ref={sectionRef}
-      className={`doors ${hoveredService ? 'focus' : ''}`}
+      className={`doors ${hoveredService ? 'focus' : ''} ${activeDoorId ? 'door-active' : ''}`}
       aria-labelledby="doorsHeading"
     >
       <div className="doors-stage" ref={stageRef}>
@@ -197,7 +197,7 @@ export default function DoorsSection({ onSelectDoor, activeDoorId }) {
       </div>
 
       {/* Floating 'Click to enter' cursor */}
-      <DoorCursor active={Boolean(hoveredService)} service={hoveredService} />
+      <DoorCursor active={Boolean(hoveredService) && !activeDoorId} service={hoveredService} />
     </section>
   );
 }
