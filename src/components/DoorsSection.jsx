@@ -66,6 +66,7 @@ export default function DoorsSection({ onSelectDoor, activeDoorId }) {
           duration: ENTRANCE_DURATION,
           stagger: STAGGER_INTERVAL,
           ease: 'power3.out',
+          clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: section,
             start: SCROLL_TRIGGER_START,
@@ -130,7 +131,7 @@ export default function DoorsSection({ onSelectDoor, activeDoorId }) {
 
           {/* Subheading / Micro-description */}
           <p className="text-sm sm:text-base text-fg/60 max-w-md text-center mb-6">
-            Four disciplines, four doors. Choose a door to enter our studio.
+            Five disciplines, five doors. Choose a door to enter our studio.
           </p>
 
           {/* Interactive Info Panel on hover */}

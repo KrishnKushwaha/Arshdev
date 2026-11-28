@@ -22,7 +22,7 @@ This directory contains the production vector assets for **ARSH.DEV**.
 ### Wordmark
 - **Typography:** Set in **Onest** (Variable or Static: Bold 800 for `ARSH` and SemiBold 600 for `DEV`).
 - **Letter Spacing / Tracking:** `-0.035em` (`-35` in Figma / Illustrator tracking).
-- **The Pivot Dot:** The period `.` between `ARSH` and `DEV` is mapped with `id="brand-dot"`. In Figma or Illustrator, this element can be selected individually to apply any of the 4 discipline accent colors (Web Cobalt, Video Wine, Graphic Terracotta, App Forest).
+- **The Pivot Dot:** The period `.` between `ARSH` and `DEV` is mapped with `id="brand-dot"`. In Figma or Illustrator, this element can be selected individually to apply any of the 5 discipline accent colors (Web Cobalt, Video Wine, Graphic Terracotta, App Forest, Marketing Amber).
 
 ### Icon (The Arched Door)
 - **Geometry:** 48x48 pixel grid.

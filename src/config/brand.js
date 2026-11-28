@@ -1,6 +1,6 @@
 /**
  * ═══════════════════════════════════════════════════════════════════════════
- * ARSH.DEV — BRAND IDENTITY & STRATEGY FOUNDATION
+ * ARSH.DEV — BRAND IDENTITY & STRATEGY FOUNDATION (5 SERVICES)
  * ═══════════════════════════════════════════════════════════════════════════
  * Single Source of Truth for brand positioning, typography, accent colorways,
  * door narrative copy, SEO metadata, and design tokens.
@@ -13,6 +13,7 @@ export const BRAND = {
   reach: 'India · Remote-first, Worldwide',
   targetAudience: 'Startups, small businesses, creator brands, and global enterprises',
   tone: ['Premium', 'Creative', 'Modern', 'Approachable', 'Direct (zero-fluff)'],
+  email: 'kushwahakrishnakant61@gmail.com',
 
   /* ─────────────────────────────────────────────────────────────────────────
    * 1. NAME ANALYSIS & WRITING STYLE
@@ -25,20 +26,20 @@ export const BRAND = {
       meaning: '"Arsh" conveys highest peak, throne, or zenith; combined with ".dev", it merges high aspiration with grounded craft.'
     },
     strengths: [
-      'Instant tech authority and digital-native credibility.',
+      'Instant tech authority, engineering discipline, and digital-native credibility.',
       'Memorable, short, and distinctive domain-as-brand structure.',
-      'Signals engineering rigor, speed, and modern architectural standards.'
+      'Signals architectural precision, speed, and modern execution standards.'
     ],
     risks: [
-      'The ".dev" suffix traditionally denotes backend software engineering, which may initially mislead clients looking strictly for Video Editing or Graphic Design.',
-      'Risk of being perceived as an individual freelance developer rather than a full multidisciplinary studio.'
+      'The ".dev" suffix traditionally denotes backend software engineering, which may initially mislead clients looking strictly for Video Editing, Graphic Design, or Digital Marketing.',
+      'Risk of being perceived as an individual freelance coder rather than a 5-discipline creative and technical studio.'
     ],
     strategicPositioning:
-      'We reframe ".dev" from "developer only" to "Creative & Digital Development" — developing websites, developing cinematic stories, developing brand identities, and developing mobile apps. The period "." serves as the physical pivot hinge between art and engineering.',
+      'We reframe ".dev" from "developer only" to "Creative & Digital Development" across all 5 disciplines: we develop high-converting web flagships, develop cinematic video narratives, develop brand identity systems, develop mobile applications, and develop audience growth & marketing engines. The period "." serves as the physical pivot hinge connecting artistic intuition and engineering execution.',
     writingStyleRecommendation: {
       recommended: 'ARSH.DEV',
       reasoning:
-        'All-caps "ARSH.DEV" creates an architectural, typographic block that echoes the vertical proportions of our arched doors. It commands premium authority in display headlines and wordmarks. In editorial running text, "ARSH.DEV" preserves the trademark identity. Lowercase "arsh.dev" should be reserved strictly for raw URLs or code snippets.',
+        'All-caps "ARSH.DEV" creates an architectural, monolithic typographic block that mirrors the tall, vertical proportions of our arched doors. It commands authority in display headlines and wordmarks. In editorial running text, "ARSH.DEV" preserves the trademark identity. Lowercase "arsh.dev" should be reserved strictly for raw URLs or code snippets.',
       variants: {
         primaryWordmark: 'ARSH.DEV',
         editorialBody: 'ARSH.DEV',
@@ -63,12 +64,12 @@ export const BRAND = {
     },
     {
       id: 2,
-      text: 'Where code, design, and cinema converge.',
-      words: 6,
+      text: 'Where code, design, media, and growth converge.',
+      words: 7,
       tone: 'Premium · Multidisciplinary',
       rank: 2,
       isTopPick: true,
-      usage: 'Secondary headline / Deck subtitle'
+      usage: 'Secondary headline / Studio manifesto'
     },
     {
       id: 3,
@@ -81,21 +82,21 @@ export const BRAND = {
     },
     {
       id: 4,
-      text: 'Four creative disciplines. One senior team.',
+      text: 'Five creative disciplines. One senior team.',
       words: 6,
       tone: 'Confident · Transparent',
       rank: 4,
       isTopPick: false,
-      usage: 'Agency overview'
+      usage: 'Agency overview banner'
     },
     {
       id: 5,
-      text: 'Websites, videos, brands, and apps done right.',
-      words: 7,
-      tone: 'Direct · Results-oriented',
+      text: 'Websites, videos, brands, apps, and growth.',
+      words: 6,
+      tone: 'Direct · Comprehensive',
       rank: 5,
       isTopPick: false,
-      usage: 'Client pitch / Service banner'
+      usage: 'Service list lockup'
     },
     {
       id: 6,
@@ -117,7 +118,7 @@ export const BRAND = {
     },
     {
       id: 8,
-      text: 'From concept to screen without the friction.',
+      text: 'From concept to scale without the friction.',
       words: 7,
       tone: 'Approachable · Solution-focused',
       rank: 8,
@@ -135,7 +136,7 @@ export const BRAND = {
     },
     {
       id: 10,
-      text: 'Code, camera, canvas, and code again.',
+      text: 'Code, camera, canvas, product, and reach.',
       words: 6,
       tone: 'Rhythmic · Creative',
       rank: 10,
@@ -155,12 +156,12 @@ export const BRAND = {
       reason: 'Architectural cobalt indigo representing structural integrity, browser glass, and digital trust.',
       lightMode: {
         hex: '#223854',
-        contrastOnLightBg: '9.3:1', // vs #E8E4E0 (Passes WCAG AAA)
+        contrastOnLightBg: '9.3:1', // vs #E8E4E0
         wcagStatus: 'AAA (Pass)'
       },
       darkMode: {
         hex: '#7FAEE3',
-        contrastOnDarkBg: '8.4:1', // vs #1A1818 (Passes WCAG AAA)
+        contrastOnDarkBg: '8.4:1', // vs #1A1818
         wcagStatus: 'AAA (Pass)'
       },
       cssVar: '--accent-web'
@@ -171,12 +172,12 @@ export const BRAND = {
       reason: 'Cinematic deep wine/velvet red evoking director studio lamps, premiere velvet, and high drama.',
       lightMode: {
         hex: '#6B1F2D',
-        contrastOnLightBg: '9.1:1', // vs #E8E4E0 (Passes WCAG AAA)
+        contrastOnLightBg: '9.1:1', // vs #E8E4E0
         wcagStatus: 'AAA (Pass)'
       },
       darkMode: {
         hex: '#E87D92',
-        contrastOnDarkBg: '7.2:1', // vs #1A1818 (Passes WCAG AAA)
+        contrastOnDarkBg: '7.2:1', // vs #1A1818
         wcagStatus: 'AAA (Pass)'
       },
       cssVar: '--accent-video'
@@ -187,12 +188,12 @@ export const BRAND = {
       reason: 'Warm burnt terracotta reminiscent of natural print pigments, raw clay craft, and graphic posters.',
       lightMode: {
         hex: '#8C3B14',
-        contrastOnLightBg: '6.1:1', // vs #E8E4E0 (Passes WCAG AA)
+        contrastOnLightBg: '6.1:1', // vs #E8E4E0
         wcagStatus: 'AA (Pass)'
       },
       darkMode: {
         hex: '#F29668',
-        contrastOnDarkBg: '7.8:1', // vs #1A1818 (Passes WCAG AAA)
+        contrastOnDarkBg: '7.8:1', // vs #1A1818
         wcagStatus: 'AAA (Pass)'
       },
       cssVar: '--accent-graphic'
@@ -203,20 +204,36 @@ export const BRAND = {
       reason: 'Restorative forest sage reflecting organic haptic growth, mobile tactile surfaces, and fluid ergonomics.',
       lightMode: {
         hex: '#264A35',
-        contrastOnLightBg: '7.5:1', // vs #E8E4E0 (Passes WCAG AAA)
+        contrastOnLightBg: '7.5:1', // vs #E8E4E0
         wcagStatus: 'AAA (Pass)'
       },
       darkMode: {
         hex: '#75BE93',
-        contrastOnDarkBg: '8.1:1', // vs #1A1818 (Passes WCAG AAA)
+        contrastOnDarkBg: '8.1:1', // vs #1A1818
         wcagStatus: 'AAA (Pass)'
       },
       cssVar: '--accent-app'
+    },
+    marketing: {
+      discipline: 'Digital Marketing',
+      baseHex: '#B8771B',
+      reason: 'Imperial radiant amber capturing spotlight reach, growth velocity, and conversion ROI.',
+      lightMode: {
+        hex: '#7D4E0D',
+        contrastOnLightBg: '5.6:1', // vs #E8E4E0
+        wcagStatus: 'AA (Pass)'
+      },
+      darkMode: {
+        hex: '#F4B456',
+        contrastOnDarkBg: '9.7:1', // vs #1A1818
+        wcagStatus: 'AAA (Pass)'
+      },
+      cssVar: '--accent-marketing'
     }
   },
 
   /* ─────────────────────────────────────────────────────────────────────────
-   * 4. DOOR COPY (For the 4 signature interactive doors)
+   * 4. DOOR COPY (For the 5 signature interactive doors)
    * ───────────────────────────────────────────────────────────────────────── */
   doors: [
     {
@@ -262,6 +279,17 @@ export const BRAND = {
       description: 'Fluid iOS and Android applications engineered for daily use.',
       hoverCopy: 'Launch the app laboratory →',
       accentKey: 'app'
+    },
+    {
+      id: 'marketing',
+      hash: '#marketing',
+      index: 5,
+      name: 'Digital Marketing',
+      tag: 'Growth & Performance',
+      shortTitle: 'Marketing',
+      description: 'Data-driven performance campaigns, viral reach, and revenue scaling.',
+      hoverCopy: 'Access the growth observatory →',
+      accentKey: 'marketing'
     }
   ],
 
@@ -269,15 +297,15 @@ export const BRAND = {
    * 5. ABOUT US (Confident, human, local-to-global paragraph)
    * ───────────────────────────────────────────────────────────────────────── */
   aboutUs:
-    'Headquartered in Vadodara, Gujarat, ARSH.DEV is an independent multidisciplinary studio uniting engineering precision with cinematic storytelling and brand design. We don’t outsource or juggle bloated handoffs; whether partnering with visionary startups in India or scaling digital products for creators and companies across the US, UK, and Europe, our core team builds directly with you from raw concept to finished release.',
+    'Headquartered in Vadodara, Gujarat, ARSH.DEV is an independent multidisciplinary studio uniting engineering precision with cinematic storytelling, brand design, and growth marketing. We don’t outsource or juggle bloated handoffs; whether partnering with visionary startups in India or scaling digital products for creators and companies across the US, UK, and Europe, our core team builds directly with you from raw concept to finished release.',
 
   /* ─────────────────────────────────────────────────────────────────────────
    * 6. SEO METADATA (Under 60 chars title, under 160 chars description)
    * ───────────────────────────────────────────────────────────────────────── */
   seo: {
-    metaTitle: 'ARSH.DEV — Websites, Videos, Brands & Apps', // 42 characters (< 60)
+    metaTitle: 'ARSH.DEV — Websites, Media, Brands, Apps & Growth', // 48 characters (< 60)
     metaDescription:
-      'ARSH.DEV is a creative and technical agency crafting premium websites, video edits, brand design, and mobile apps for ambitious founders in India and worldwide.', // 159 characters (< 160)
+      'ARSH.DEV is a creative studio crafting websites, videos, brand design, apps, and digital marketing for ambitious teams in India and worldwide.', // 143 characters (< 160)
     themeColors: {
       light: '#E8E4E0',
       dark: '#1A1818'
@@ -292,17 +320,17 @@ export const BRAND = {
   logoSpec: {
     fontFamily: 'Onest, sans-serif',
     weights: {
-      arsh: 700, // Bold
-      dot: 700,  // Colored accent dot
+      arsh: 800, // Bold
+      dot: 800,  // Colored accent dot
       dev: 600   // Semi-bold
     },
-    letterSpacing: '-0.025em',
+    letterSpacing: '-0.035em',
     viewBox: {
       wordmark: '0 0 240 48',
       icon: '0 0 48 48'
     },
     iconConcept:
-      'Architectural Arched Doorway: An outer rounded arch threshold with vertical fluted flutes and a warm brass lever, symbolizing entry into the four creative disciplines.',
+      'Architectural Arched Doorway: An outer rounded arch threshold with vertical fluted grooves and a warm brass lever, symbolizing entry into the five creative disciplines.',
     files: {
       wordmarkLight: '/brand/wordmark-light.svg',
       wordmarkDark: '/brand/wordmark-dark.svg',
@@ -312,7 +340,7 @@ export const BRAND = {
       iconAdaptive: '/brand/icon.svg'
     },
     editGuide:
-      'To edit in Illustrator or Figma: 1) Open SVG files in /public/brand/. 2) Fonts are converted to clean geometric paths with fallback SVG text. 3) The accent dot in ".dev" is mapped to a distinct path ID ("brand-dot") for instant one-click recoloring.'
+      'To edit in Illustrator or Figma: 1) Open SVG files in /public/brand/. 2) Fonts are converted to clean geometric paths with fallback SVG text in Onest. 3) The accent dot in ".dev" is mapped to path ID "brand-dot" for instant one-click recoloring.'
   }
 };
 

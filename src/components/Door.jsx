@@ -10,9 +10,9 @@ import { motion, useSpring } from 'framer-motion';
  * - HOVER_ANGLE: 9 degrees (slight crack on hover)
  * - OPEN_ANGLE: 95 degrees (full swing when entered)
  */
-const SPRING_STIFFNESS = 140; // Framer Motion spring stiffness
-const SPRING_DAMPING = 18;    // Framer Motion spring damping
-const HOVER_ANGLE = 9;        // degrees to crack open on hover
+const SPRING_STIFFNESS = 90;  // Framer Motion spring stiffness (tuned for slight architectural overshoot)
+const SPRING_DAMPING = 14;    // Framer Motion spring damping (settles naturally)
+const HOVER_ANGLE = 9;        // degrees to crack open on hover (8-10 deg)
 const OPEN_ANGLE = 95;        // degrees to swing open on enter
 
 export default function Door({
@@ -111,11 +111,31 @@ export default function Door({
 
           {/* Under-door light sill */}
           <span className="sill" />
+
+          {/* Light spill beam emerging from the cracked right door gap */}
+          <span className="light-spill" aria-hidden="true" />
         </span>
 
         {/* Soft floor shadow beneath the arched door */}
         <span className="door-shadow" aria-hidden="true" />
       </button>
+
+      {/* Floating Info Panel beside the hovered door */}
+      <div
+        className={`door-hover-pill ${isHovered && !isOpen ? 'visible' : ''}`}
+        aria-hidden="true"
+      >
+        <div className="door-hover-pill__content">
+          <span
+            className="door-hover-pill__tag"
+            style={{ color: `var(${service.accentVar}, ${service.accent})` }}
+          >
+            {service.tag}
+          </span>
+          <span className="door-hover-pill__name">{service.label}</span>
+          <span className="door-hover-pill__desc">{service.oneLiner}</span>
+        </div>
+      </div>
     </li>
   );
 }
