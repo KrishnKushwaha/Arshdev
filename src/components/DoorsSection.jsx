@@ -21,10 +21,12 @@ const ENTRANCE_DURATION = 0.85;  // entrance animation duration in seconds
 const ENTRANCE_DISTANCE = 48;    // vertical rise in pixels
 const SCROLL_TRIGGER_START = 'top 82%';
 
-export default function DoorsSection({ onSelectDoor, activeDoorId }) {
+export default function DoorsSection({ onSelectDoor, activeDoorId, sectionRef: externalSectionRef }) {
   const [hoveredService, setHoveredService] = useState(null);
   const [mobileIndex, setMobileIndex] = useState(0);
-  const sectionRef = useRef(null);
+  const internalSectionRef = useRef(null);
+  // Use external ref if provided (for App.jsx cinematic zoom), otherwise use internal
+  const sectionRef = externalSectionRef || internalSectionRef;
   const stageRef = useRef(null);
   const rowRef = useRef(null);
   const pinRef = useRef(null);
@@ -108,8 +110,8 @@ export default function DoorsSection({ onSelectDoor, activeDoorId }) {
     setHoveredService(SERVICES[idx]);
   };
 
-  const handleDoorClick = (service) => {
-    onSelectDoor?.(service.id);
+  const handleDoorClick = (service, coords) => {
+    onSelectDoor?.(service.id, coords);
   };
 
   const activeService = hoveredService || SERVICES[0];

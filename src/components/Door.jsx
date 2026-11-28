@@ -47,9 +47,14 @@ export default function Door({
   const handleClick = () => {
     // Lever handle presses down (150ms), then triggers selection
     setPressed(true);
+    const rect = doorwayRef.current?.getBoundingClientRect();
+    const coords = rect
+      ? { x: Math.round(rect.left + rect.width / 2), y: Math.round(rect.top + rect.height * 0.42) }
+      : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+
     setTimeout(() => {
       setPressed(false);
-      onSelect?.(service);
+      onSelect?.(service, coords);
     }, 150); // 150ms lever press duration
   };
 

@@ -1,23 +1,28 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useCallback } from 'react';
+import gsap from 'gsap';
 import WorkGallery from './WorkGallery';
 import BookingForm from './BookingForm';
 import { stopLenis, startLenis } from '../lib/lenis';
+import { TRANSITION_CONFIG } from './CinematicTransition';
 
-export default function Room({ service, onClose }) {
+/**
+ * Room — Full-screen service showcase.
+ * Accepts an `animateIn` flag; when true it runs the GSAP reveal stagger.
+ * The Room itself is mounted just before the flash peak so content is
+ * preloaded/rendered. It stays invisible (opacity 0) until `animateIn` fires.
+ */
+export default function Room({ service, onClose, animateIn = true }) {
   const containerRef = useRef(null);
+  const contentRef = useRef(null);
+  const hasAnimatedIn = useRef(false);
 
+  /* ── Lock scroll, Escape key ────────────────────────────────── */
   useEffect(() => {
-    // Stop root page scroll while room is open
     stopLenis();
     document.body.style.overflow = 'hidden';
 
-    // Focus top container
-    containerRef.current?.focus();
-
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
+      if (e.key === 'Escape') onClose?.();
     };
     window.addEventListener('keydown', handleKeyDown);
 
@@ -28,17 +33,63 @@ export default function Room({ service, onClose }) {
     };
   }, [onClose]);
 
+  /* ── Animate room in once it is visible ────────────────────── */
+  useEffect(() => {
+    if (!animateIn || hasAnimatedIn.current || !containerRef.current) return;
+    hasAnimatedIn.current = true;
+
+    const cfg = TRANSITION_CONFIG;
+    const container = containerRef.current;
+    const contentItems = contentRef.current
+      ? contentRef.current.querySelectorAll('.room-reveal-item')
+      : [];
+
+    // Start invisible
+    gsap.set(container, { opacity: 0, scale: cfg.roomInitialScale, willChange: 'transform, opacity' });
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        gsap.set(container, { clearProps: 'willChange' });
+        // Move focus into room heading after reveal
+        container.querySelector('[data-room-heading]')?.focus();
+      },
+    });
+
+    // Room settle
+    tl.to(container, {
+      opacity: 1,
+      scale: 1,
+      duration: cfg.roomRevealDuration,
+      ease: 'power3.out',
+    });
+
+    // Content stagger
+    if (contentItems.length > 0) {
+      tl.fromTo(
+        contentItems,
+        { opacity: 0, y: 22 },
+        {
+          opacity: 1,
+          y: 0,
+          stagger: cfg.roomContentStagger,
+          duration: 0.5,
+          ease: 'power3.out',
+        },
+        `-=${cfg.roomRevealDuration * 0.4}`
+      );
+    }
+
+    return () => tl.kill();
+  }, [animateIn]);
+
   if (!service) return null;
 
   return (
     <div
       ref={containerRef}
       tabIndex="-1"
-      className="room animate-in fade-in duration-300 outline-none"
-      style={{
-        '--accent-hex': service.accent,
-        '--acc-txt': service.accentDark,
-      }}
+      className="room outline-none"
+      style={{ '--accent-hex': service.accent, '--acc-txt': service.accentDark }}
       role="region"
       aria-label={`${service.label} showcase room`}
     >
@@ -46,7 +97,7 @@ export default function Room({ service, onClose }) {
       <div className="room-glow" aria-hidden="true" />
 
       {/* Sticky Room Bar */}
-      <div className="sticky top-0 z-40 bg-bg/85 backdrop-blur-md border-b border-line py-4">
+      <div className="sticky top-0 z-40 bg-bg/85 backdrop-blur-md border-b border-line py-4 room-reveal-item">
         <div className="shell flex items-center justify-between gap-4">
           <button
             type="button"
@@ -71,29 +122,33 @@ export default function Room({ service, onClose }) {
       </div>
 
       {/* Room Content */}
-      <div className="shell relative z-10 pt-12 sm:pt-20 pb-32">
+      <div ref={contentRef} className="shell relative z-10 pt-12 sm:pt-20 pb-32">
         {/* Part 1: Showcase Header */}
-        <div className="max-w-4xl mb-14 sm:mb-20">
+        <div className="max-w-4xl mb-14 sm:mb-20 room-reveal-item">
           <span className="eyebrow mb-3">Service Showcase</span>
-          <h2 className="room-title text-fg mb-4">{service.label}</h2>
+          <h2
+            className="room-title text-fg mb-4"
+            tabIndex="-1"
+            data-room-heading
+            style={{ outline: 'none' }}
+          >
+            {service.label}
+          </h2>
           <p className="text-lg sm:text-2xl text-fg/80 font-normal leading-relaxed mb-6">
             {service.intro}
           </p>
 
           <div className="flex flex-wrap gap-2.5">
             {service.points?.map((pt, i) => (
-              <span
-                key={i}
-                className="chip px-3.5 py-1.5 text-xs font-semibold text-fg/80"
-              >
+              <span key={i} className="chip px-3.5 py-1.5 text-xs font-semibold text-fg/80">
                 ✓ {pt}
               </span>
             ))}
           </div>
         </div>
 
-        {/* Part 1: Project Gallery */}
-        <div className="mb-24 sm:mb-36">
+        {/* Part 2: Project Gallery */}
+        <div className="mb-24 sm:mb-36 room-reveal-item">
           <div className="flex items-center justify-between pb-4 mb-8 border-b border-line">
             <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-fg">
               Selected Work
@@ -106,11 +161,8 @@ export default function Room({ service, onClose }) {
           <WorkGallery service={service} />
         </div>
 
-        {/* Part 2: Book Us section inside the room */}
-        <div
-          id="book"
-          className="pt-16 sm:pt-20 border-t border-line"
-        >
+        {/* Part 3: Booking section */}
+        <div id="book" className="pt-16 sm:pt-20 border-t border-line room-reveal-item">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="eyebrow mb-2">Ready to start?</span>
             <h3 className="text-3xl sm:text-5xl font-bold tracking-tight text-fg mb-3">
