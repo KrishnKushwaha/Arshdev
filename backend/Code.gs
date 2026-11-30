@@ -6,7 +6,7 @@
 
 /** 🔑 YOUR TWO SETTINGS — edit these before deploying */
 const OWNER_EMAIL = 'arshdevstudio@gmail.com';
-const SHEET_ID    = '';   // ← Paste your Google Sheet ID here (see BOOKING_SETUP.md)
+const SHEET_ID    = '1jT3-aLk4jgcVnDp61O2bgDzbdCiQ6K5H4TY-f7s86kA';
 const WHATSAPP_NUM = '919925479830';   // country code + number, no "+"
 
 // ── Sheet column layout (keep this in sync with the header row) ──
@@ -392,12 +392,15 @@ function setupSheet() {
   statusRange.setDataValidation(rule);
 
   // Conditional formatting colors for Status column
-  const green  = SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('New').setBackground('#d9ead3').build();
-  const yellow = SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Contacted').setBackground('#fff2cc').build();
-  const blue   = SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Call Scheduled').setBackground('#cfe2f3').build();
-  const teal   = SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Won').setBackground('#b7e1cd').build();
-  const red    = SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Lost').setBackground('#f4cccc').build();
-  statusRange.setConditionalFormatRules([green, yellow, blue, teal, red]);
+  // Note: rules must have .setRanges([...]) before .build()
+  const cfRules = [
+    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('New').setBackground('#d9ead3').setRanges([statusRange]).build(),
+    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Contacted').setBackground('#fff2cc').setRanges([statusRange]).build(),
+    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Call Scheduled').setBackground('#cfe2f3').setRanges([statusRange]).build(),
+    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Won').setBackground('#b7e1cd').setRanges([statusRange]).build(),
+    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Lost').setBackground('#f4cccc').setRanges([statusRange]).build(),
+  ];
+  sheet.setConditionalFormatRules(cfRules);
 
   Logger.log('✅ Sheet set up successfully! Columns formatted, dropdown added.');
 }
