@@ -89,6 +89,7 @@ export default function Room({ service, onClose, animateIn = true }) {
       ref={containerRef}
       tabIndex="-1"
       className="room outline-none"
+      data-lenis-prevent
       style={{ '--accent-hex': service.accent, '--acc-txt': service.accentDark }}
       role="region"
       aria-label={`${service.label} showcase room`}

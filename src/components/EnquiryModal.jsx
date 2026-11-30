@@ -35,6 +35,7 @@ export default function EnquiryModal({ isOpen, onClose }) {
     >
       <div
         className="w-full max-w-xl max-h-[92vh] overflow-y-auto bg-panel rounded-t-3xl sm:rounded-3xl p-6 sm:p-10 shadow-2xl relative border border-line"
+        data-lenis-prevent
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
