@@ -10,8 +10,8 @@ import { motion, useSpring } from 'framer-motion';
  * - HOVER_ANGLE: 9 degrees (slight crack on hover)
  * - OPEN_ANGLE: 95 degrees (full swing when entered)
  */
-const SPRING_STIFFNESS = 90;  // Framer Motion spring stiffness (tuned for slight architectural overshoot)
-const SPRING_DAMPING = 14;    // Framer Motion spring damping (settles naturally)
+const SPRING_STIFFNESS = 140; // Crisp, responsive Framer Motion spring
+const SPRING_DAMPING = 18;    // Smooth settle without sluggish drag
 const HOVER_ANGLE = 9;        // degrees to crack open on hover (8-10 deg)
 const OPEN_ANGLE = 95;        // degrees to swing open on enter
 
@@ -45,17 +45,15 @@ export default function Door({
   }, [isOpen, isHovered, rotateSpring]);
 
   const handleClick = () => {
-    // Lever handle presses down (150ms), then triggers selection
+    // Trigger lever press & door selection immediately for zero click lag
     setPressed(true);
     const rect = doorwayRef.current?.getBoundingClientRect();
     const coords = rect
       ? { x: Math.round(rect.left + rect.width / 2), y: Math.round(rect.top + rect.height * 0.42) }
       : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
 
-    setTimeout(() => {
-      setPressed(false);
-      onSelect?.(service, coords);
-    }, 150); // 150ms lever press duration
+    onSelect?.(service, coords);
+    setTimeout(() => setPressed(false), 150);
   };
 
   return (

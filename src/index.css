@@ -262,33 +262,31 @@ img { max-width: none; }
 }
 .doors.focus .unit:not(.on) {
   opacity: 0.5 !important;
-  transform: scale(0.96) translateY(3px) !important;
-  filter: saturate(0.7);
-  transition: opacity 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.35s ease;
+  transform: scale(0.96) translate3d(0, 3px, 0) !important;
+  transition: opacity 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .doors.focus .unit.on {
   opacity: 1 !important;
-  transform: scale(1.02) translateY(-4px) !important;
-  transition: opacity 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: scale(1.02) translate3d(0, -4px, 0) !important;
+  transition: opacity 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
   z-index: 10;
 }
 .doors.focus .unit:not(.on)::before {
   opacity: 0;
 }
 
-/* Opening State — Click & Open Sequence */
+/* Opening State — Click & Open Sequence (GPU transform & opacity only for 60fps zoom) */
 .doors.door-active .unit:not(.open) {
-  opacity: 0.15 !important;
-  transform: scale(0.92) translateY(6px) !important;
-  filter: blur(1.5px) grayscale(0.5);
+  opacity: 0.12 !important;
+  transform: scale(0.92) translate3d(0, 6px, 0) !important;
   pointer-events: none;
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .doors.door-active .unit.open {
   opacity: 1 !important;
-  transform: scale(1.04) translateY(-6px) !important;
+  transform: scale(1.04) translate3d(0, -6px, 0) !important;
   z-index: 30;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .doors.door-active .dinfo {
   opacity: 0 !important;
@@ -622,61 +620,43 @@ img { max-width: none; }
   transition: box-shadow 0.6s ease, height 0.4s ease;
 }
 
-/* Light spill beam escaping through the 8-10° cracked door gap */
+/* Light spill beam escaping through the 8-10° cracked door gap (transform & opacity only) */
 .light-spill {
   position: absolute;
   top: 10%;
   bottom: 0;
-  right: -10px;
-  width: 42px;
+  right: -14px;
+  width: 54px;
   pointer-events: none;
   background: radial-gradient(
     ellipse at 0% 50%,
-    rgba(255, 250, 235, 0.95) 0%,
-    color-mix(in srgb, var(--door) 70%, #ffffff) 25%,
-    color-mix(in srgb, var(--door) 35%, transparent) 55%,
-    transparent 80%
+    rgba(255, 250, 235, 0.9) 0%,
+    color-mix(in srgb, var(--door) 65%, #ffffff) 28%,
+    color-mix(in srgb, var(--door) 30%, transparent) 58%,
+    transparent 82%
   );
-  filter: blur(6px);
   opacity: 0;
   transform: scaleX(0.2) skewY(-6deg);
   transform-origin: left center;
-  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  mix-blend-mode: screen;
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 6;
 }
 .unit.on .light-spill {
-  opacity: 0.95;
-  transform: scaleX(1.5) skewY(-8deg);
+  opacity: 0.9;
+  transform: scaleX(1.3) skewY(-8deg);
 }
 .unit.open .light-spill {
   opacity: 1;
-  right: -36px;
-  width: 110px;
-  transform: scaleX(2.2) skewY(-14deg);
-  filter: blur(14px);
-  background: radial-gradient(
-    ellipse at 0% 50%,
-    rgba(255, 255, 255, 0.98) 0%,
-    color-mix(in srgb, var(--door) 85%, #fff) 35%,
-    color-mix(in srgb, var(--door) 40%, transparent) 65%,
-    transparent 85%
-  );
-  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scaleX(2.4) skewY(-12deg);
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 [data-theme='light'] .light-spill {
-  mix-blend-mode: multiply;
   background: radial-gradient(
     ellipse at 0% 50%,
-    color-mix(in srgb, var(--door) 75%, #ffffff) 0%,
-    color-mix(in srgb, var(--door) 35%, transparent) 50%,
-    transparent 80%
+    color-mix(in srgb, var(--door) 68%, #ffffff) 0%,
+    color-mix(in srgb, var(--door) 30%, transparent) 52%,
+    transparent 82%
   );
-  filter: blur(5px);
-}
-[data-theme='dark'] .light-spill {
-  mix-blend-mode: screen;
-  filter: blur(8px);
 }
 
 /* Soft floor shadow under each arched door */
@@ -713,25 +693,23 @@ img { max-width: none; }
   position: absolute;
   top: calc(100% + 14px);
   left: 50%;
-  transform: translateX(-50%) translateY(8px);
+  transform: translate3d(-50%, 8px, 0);
   width: max-content;
   max-width: 220px;
   padding: 8px 14px;
   border-radius: 9999px;
-  background: rgb(var(--bg));
+  background: rgb(var(--bg) / 0.96);
   border: 1px solid rgb(var(--fg) / 0.12);
   box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.22);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 25;
   text-align: center;
 }
 .door-hover-pill.visible {
   opacity: 1;
-  transform: translateX(-50%) translateY(0);
+  transform: translate3d(-50%, 0, 0);
 }
 .door-hover-pill__content {
   display: flex;
@@ -800,17 +778,12 @@ img { max-width: none; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: rgba(26, 24, 24, 0.92);
+  background: rgba(26, 24, 24, 0.96);
   color: #f7f5f2;
   border: 1.5px solid var(--dc, rgba(255, 255, 255, 0.35));
-  box-shadow:
-    0 12px 28px -4px rgba(0, 0, 0, 0.45),
-    0 0 16px -2px var(--dc, transparent),
-    inset 0 1px 1px rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transform: scale(0.65);
-  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.42);
+  transform: scale(0.7);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 [data-theme='light'] .door-cursor__inner {
   background: rgba(232, 228, 224, 0.94);
@@ -1057,9 +1030,7 @@ select.input { appearance: none; background-image: url("data:image/svg+xml,%3Csv
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #ffffff;
-  text-shadow:
-    0 0 60px var(--cin-accent, rgba(255, 255, 255, 0.5)),
-    0 0 120px var(--cin-accent, rgba(255, 255, 255, 0.25));
+  text-shadow: 0 0 28px var(--cin-accent, rgba(255, 255, 255, 0.45));
   pointer-events: none;
   user-select: none;
   line-height: 1;

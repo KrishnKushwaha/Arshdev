@@ -10,7 +10,7 @@ import BackToTop from './components/BackToTop';
 import Preloader from './components/Preloader';
 import PullCord from './components/PullCord';
 import EnquiryModal from './components/EnquiryModal';
-import CinematicTransition from './components/CinematicTransition';
+import CinematicTransition, { TRANSITION_CONFIG } from './components/CinematicTransition';
 import { SERVICES, serviceById, serviceByHash } from './data/works';
 import { initLenis, destroyLenis, scrollTo, stopLenis, startLenis } from './lib/lenis';
 
@@ -129,13 +129,11 @@ export default function App() {
     setAppState('room');
   }, []);
 
-  // After flash fades, the GSAP timeline's last tween finishes at ~2.1s.
-  // We use a timeout to know when to call handleCinemaComplete cleanly.
+  // After flash fades, complete transition cleanly using TRANSITION_CONFIG timings
   useEffect(() => {
     if (appState !== 'opening') return;
-    const { flashStartTime, flashDuration } = { flashStartTime: 1.70, flashDuration: 0.26 };
-    // Overlay finishes just after flash fades + room reveal settles
-    const timer = setTimeout(handleCinemaComplete, (flashStartTime + flashDuration + 0.5) * 1000);
+    const { flashStartTime, flashDuration } = TRANSITION_CONFIG;
+    const timer = setTimeout(handleCinemaComplete, (flashStartTime + flashDuration + 0.3) * 1000);
     return () => clearTimeout(timer);
   }, [appState, handleCinemaComplete]);
 

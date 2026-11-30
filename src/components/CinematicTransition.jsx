@@ -23,53 +23,53 @@ export const TRANSITION_CONFIG = {
   doorSpringStiffness: 90,     // Framer spring stiffness
   doorSpringDamping: 14,       // Framer spring damping
 
-  // ── 0.25s  dim the world ──────────────────────────────────────────
-  dimStartTime: 0.25,          // When dark overlay starts
-  dimDuration: 0.45,           // Time to reach full darkness
+  // ── 0.15s  dim the world ──────────────────────────────────────────
+  dimStartTime: 0.15,          // When dark overlay starts
+  dimDuration: 0.35,           // Time to reach full darkness
   dimTargetOpacity: 0.92,      // How dark – 0.92 is near-black
   otherDoorsDimOpacity: 0.12,  // Other doors fade to this
   otherDoorsDimScale: 0.94,    // Other doors shrink slightly
   headingFadeOpacity: 0.0,     // Section heading disappears
 
-  // ── 0.45s  light rush ─────────────────────────────────────────────
-  lightRushStartTime: 0.45,    // When streaks fire from doorway
-  lightRushDuration: 0.85,     // How long the rush takes
+  // ── 0.30s  light rush ─────────────────────────────────────────────
+  lightRushStartTime: 0.30,    // When streaks fire from doorway
+  lightRushDuration: 0.70,     // How long the rush takes
   lightRushInitialScale: 0.4,  // Streaks start small (at door aperture)
-  lightRushMidScale: 3.5,      // Streaks fill the screen
-  lightRushLayer2Delay: 0.10,  // White depth layer starts 100 ms later
-  lightRushEase: 'power2.inOut',
+  lightRushMidScale: 2.6,      // Streaks fill the screen cleanly
+  lightRushLayer2Delay: 0.08,  // White depth layer starts 80 ms later
+  lightRushEase: 'power2.out',
 
-  // ── 0.70s  title reveal ───────────────────────────────────────────
-  titleStartTime: 0.70,        // Service name materialises
-  titleDuration: 0.50,         // Fade-in + settle
-  titleLetterStagger: 0.03,    // Per-letter delay (desktop only)
-  titleInitialScale: 0.90,     // Starts slightly smaller
+  // ── 0.50s  title reveal ───────────────────────────────────────────
+  titleStartTime: 0.50,        // Service name materialises
+  titleDuration: 0.40,         // Fade-in + settle
+  titleLetterStagger: 0.02,    // Per-letter delay (desktop only)
+  titleInitialScale: 0.92,     // Starts slightly smaller
   titleRestScale: 1.00,        // Settles here before dive
 
-  // ── 1.20s  camera dive ────────────────────────────────────────────
-  cameraDiveStartTime: 1.20,   // Dive begins
-  cameraDiveDuration: 0.55,    // Duration of blow-out zoom
-  titleDiveScale: 40.0,        // Title letters fly past camera
-  sceneDiveScale: 6.0,         // Door scene scales 6× into doorway
-  diveEase: 'power4.in',       // Aggressive Netflix acceleration
+  // ── 0.95s  camera dive ────────────────────────────────────────────
+  cameraDiveStartTime: 0.95,   // Dive begins
+  cameraDiveDuration: 0.48,    // Smooth blow-out zoom
+  titleDiveScale: 14.0,        // Title flies past camera without GPU texture stall
+  sceneDiveScale: 4.5,         // Door scene scales smoothly into doorway
+  diveEase: 'power3.in',       // Smooth Netflix acceleration
 
-  // ── 1.70s  flash ─────────────────────────────────────────────────
-  flashStartTime: 1.70,        // Accent-colored flash fires
-  flashDuration: 0.26,         // 0 → 1 → 0 pulse
+  // ── 1.40s  flash ─────────────────────────────────────────────────
+  flashStartTime: 1.40,        // Accent-colored flash fires
+  flashDuration: 0.22,         // 0 → 1 → 0 pulse
 
-  // ── 1.90s  room reveal ───────────────────────────────────────────
-  roomRevealStartTime: 1.90,   // Room settles into place
-  roomRevealDuration: 0.50,    // Settle duration
-  roomInitialScale: 1.08,      // Starts overshooted
-  roomContentStagger: 0.08,    // Content rows stagger in
+  // ── 1.55s  room reveal ───────────────────────────────────────────
+  roomRevealStartTime: 1.55,   // Room settles into place
+  roomRevealDuration: 0.42,    // Settle duration
+  roomInitialScale: 1.05,      // Gentle settle overshoot
+  roomContentStagger: 0.06,    // Content rows stagger in
 
   // ── exit (back to doors / Esc) ───────────────────────────────────
-  exitDuration: 1.2,           // Full reverse animation
+  exitDuration: 1.0,           // Full reverse animation
   exitTimeScale: 1.9,          // Timeline reverse playback speed
 
   // ── optional toggles ─────────────────────────────────────────────
   enableSound: false,          // Web Audio API whoosh+thud (off by default)
-  enableGrain: true,           // Static SVG film grain during dark phase
+  enableGrain: false,          // Disabled for locked 60fps zoom performance
 };
 
 /* =====================================================
