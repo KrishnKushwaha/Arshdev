@@ -300,61 +300,31 @@ function _sendOwnerEmail({ bookingId, name, email, phone, service, data }) {
 function _sendClientReply({ bookingId, name, email, service }) {
   const firstName = name.split(' ')[0];
 
-  // Plain-text version — this is the PRIMARY email body.
-  // Plain text emails have much higher inbox delivery rate than heavy HTML.
+  // 100% plain text only — no HTML at all.
+  // Plain text has the best inbox delivery rate.
   const plainText =
     'Hi ' + firstName + ',\n\n' +
-    'Thanks for reaching out to ARSH.DEV!\n\n' +
-    'We have received your enquiry about ' + service + ' and will personally get back to you within 24 hours.\n\n' +
-    'Your reference number: ' + bookingId + '\n\n' +
+    'Thanks for reaching out! We received your enquiry about ' + service + '.\n\n' +
+    'We will personally get back to you within 24 hours.\n\n' +
+    'Your reference ID: ' + bookingId + '\n\n' +
     'What happens next:\n' +
     '1. We review your project details\n' +
-    '2. We reach out at your preferred time (within 24 hours)\n' +
-    '3. Quick discovery call to understand your vision\n' +
-    '4. Custom proposal sent within 48 hours of the call\n\n' +
-    'Got a question right now? Just reply to this email — it comes straight to us.\n\n' +
-    'Looking forward to working with you,\n' +
+    '2. We reach out within 24 hours\n' +
+    '3. Short discovery call to understand your vision\n' +
+    '4. Custom proposal within 48 hours of the call\n\n' +
+    'Any questions? Just reply to this email.\n\n' +
     'Krishna\n' +
-    'ARSH.DEV Studio\n' +
+    'ARSH.DEV\n' +
     'arshdevstudio@gmail.com\n' +
-    'Vadodara, Gujarat, India\n\n' +
-    '---\n' +
-    'This message was sent because you submitted a project enquiry at arsh.dev.\n' +
-    'If this was not you, please ignore this email.';
-
-  // Minimal HTML — no heavy CSS, no dark backgrounds, no images.
-  // Looks like a real personal email, not a marketing blast.
-  const html =
-    '<div style="font-family:Arial,sans-serif;font-size:15px;color:#222;max-width:560px;line-height:1.6;">' +
-    '<p>Hi ' + esc(firstName) + ',</p>' +
-    '<p>Thanks for reaching out to <strong>ARSH.DEV</strong>!</p>' +
-    '<p>We have received your enquiry about <strong>' + esc(service) + '</strong> and will personally get back to you within <strong>24 hours</strong>.</p>' +
-    '<p style="margin:20px 0 6px;color:#666;font-size:13px;">Your reference number:</p>' +
-    '<p style="font-family:monospace;font-size:17px;font-weight:700;color:#111;background:#f5f5f5;display:inline-block;padding:8px 16px;border-radius:4px;">' + esc(bookingId) + '</p>' +
-    '<p style="margin-top:24px;"><strong>What happens next:</strong></p>' +
-    '<ol style="padding-left:20px;margin:8px 0;">' +
-    '<li style="margin-bottom:8px;">We review your project details</li>' +
-    '<li style="margin-bottom:8px;">We reach out at your preferred time (within 24 hrs)</li>' +
-    '<li style="margin-bottom:8px;">Quick discovery call to understand your vision</li>' +
-    '<li style="margin-bottom:8px;">Custom proposal sent within 48 hrs of the call</li>' +
-    '</ol>' +
-    '<p>Got a question right now? Just reply to this email — it comes straight to us.</p>' +
-    '<p>Looking forward to working with you,<br><strong>Krishna</strong><br>ARSH.DEV Studio<br>' +
-    '<a href="mailto:' + OWNER_EMAIL + '" style="color:#1a1818;">' + OWNER_EMAIL + '</a><br>' +
-    'Vadodara, Gujarat, India</p>' +
-    '<hr style="border:none;border-top:1px solid #eee;margin:24px 0;">' +
-    '<p style="font-size:12px;color:#999;">This message was sent because you submitted a project enquiry at arsh.dev.<br>' +
-    'If this was not you, please ignore this email.</p>' +
-    '</div>';
+    '+91 99254 79830';
 
   GmailApp.sendEmail(
     email,
-    'Re: Your project enquiry — ARSH.DEV (' + bookingId + ')',
+    'Your enquiry with ARSH.DEV — ' + bookingId,
     plainText,
     {
-      htmlBody: html,
       replyTo: OWNER_EMAIL,
-      name: 'Krishna from ARSH.DEV',
+      name: 'Krishna Kushwaha',
     }
   );
 }
