@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 let lenisInstance = null;
+let tickerCallback = null;
 
 export function initLenis() {
   if (typeof window === 'undefined') return null;
@@ -30,13 +31,25 @@ export function initLenis() {
 
   lenisInstance.on('scroll', ScrollTrigger.update);
 
-  gsap.ticker.add((time) => {
+  tickerCallback = (time) => {
     lenisInstance?.raf(time * 1000);
-  });
-
+  };
+  gsap.ticker.add(tickerCallback);
   gsap.ticker.lagSmoothing(0);
 
   return lenisInstance;
+}
+
+export function destroyLenis() {
+  if (tickerCallback) {
+    gsap.ticker.remove(tickerCallback);
+    tickerCallback = null;
+  }
+  if (lenisInstance) {
+    lenisInstance.destroy();
+    lenisInstance = null;
+  }
+  document.documentElement.classList.remove('lenis-stopped');
 }
 
 export function getLenis() {

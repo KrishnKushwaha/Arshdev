@@ -12,7 +12,7 @@ import PullCord from './components/PullCord';
 import EnquiryModal from './components/EnquiryModal';
 import CinematicTransition from './components/CinematicTransition';
 import { SERVICES, serviceById, serviceByHash } from './data/works';
-import { initLenis, scrollTo, stopLenis, startLenis } from './lib/lenis';
+import { initLenis, destroyLenis, scrollTo, stopLenis, startLenis } from './lib/lenis';
 
 /* ─────────────────────────────────────────────────────────────────────
    STATE MACHINE  (what can happen at any time)
@@ -45,8 +45,8 @@ export default function App() {
 
   /* ── Lenis smooth scroll ──────────────────────────────────────── */
   useEffect(() => {
-    const lenis = initLenis();
-    return () => lenis?.destroy();
+    initLenis();
+    return () => destroyLenis();
   }, []);
 
   /* ── Hash routing (deep links) ────────────────────────────────── */
