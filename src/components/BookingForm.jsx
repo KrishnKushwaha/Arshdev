@@ -264,7 +264,9 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
           </div>
         )}
         <p className="text-xs text-fg/50 max-w-sm">
-          Save this ID for reference. A confirmation email is on its way — if you don't see it in 5 minutes, please check your <strong>spam / junk folder</strong> and mark it "Not spam".
+          Save this ID for reference. A confirmation email is on its way from{' '}
+          <strong>arshdevstudio@gmail.com</strong> — please add it to your contacts
+          or check your <strong>spam / junk folder</strong> if you don't see it in 5 minutes.
         </p>
         <a
           href={`mailto:${AGENCY.email}`}
