@@ -300,8 +300,6 @@ function _sendOwnerEmail({ bookingId, name, email, phone, service, data }) {
 function _sendClientReply({ bookingId, name, email, service }) {
   const firstName = name.split(' ')[0];
 
-  // 100% plain text only — no HTML at all.
-  // Plain text has the best inbox delivery rate.
   const plainText =
     'Hi ' + firstName + ',\n\n' +
     'Thanks for reaching out! We received your enquiry about ' + service + '.\n\n' +
@@ -318,9 +316,45 @@ function _sendClientReply({ bookingId, name, email, service }) {
     'arshdevstudio@gmail.com\n' +
     '+91 99254 79830';
 
+  const subject = 'Your enquiry with ARSH.DEV — ' + bookingId;
+
+  // Prefer Brevo Transactional API (much better inbox delivery than GmailApp)
+  // Store your key in Apps Script: Project Settings > Script Properties > BREVO_API_KEY
+  const brevoKey = PropertiesService.getScriptProperties().getProperty('BREVO_API_KEY');
+  if (brevoKey) {
+    try {
+      const res = UrlFetchApp.fetch('https://api.brevo.com/v3/smtp/email', {
+        method: 'post',
+        contentType: 'application/json',
+        headers: {
+          accept: 'application/json',
+          'api-key': brevoKey,
+        },
+        payload: JSON.stringify({
+          sender: { name: 'Krishna from ARSH.DEV', email: OWNER_EMAIL },
+          to: [{ email: email, name: name }],
+          replyTo: { email: OWNER_EMAIL, name: 'ARSH.DEV Studio' },
+          subject: subject,
+          textContent: plainText,
+        }),
+        muteHttpExceptions: true,
+      });
+
+      const code = res.getResponseCode();
+      if (code >= 200 && code < 300) {
+        Logger.log('✅ Client auto-reply sent via Brevo (' + code + ')');
+        return;
+      }
+      Logger.log('⚠️ Brevo error (' + code + '): ' + res.getContentText());
+    } catch (brevoErr) {
+      Logger.log('⚠️ Brevo fetch failed, falling back to Gmail: ' + brevoErr);
+    }
+  }
+
+  // Fallback to GmailApp if BREVO_API_KEY is not set or Brevo fails
   GmailApp.sendEmail(
     email,
-    'Your enquiry with ARSH.DEV — ' + bookingId,
+    subject,
     plainText,
     {
       replyTo: OWNER_EMAIL,
