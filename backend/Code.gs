@@ -299,71 +299,62 @@ function _sendOwnerEmail({ bookingId, name, email, phone, service, data }) {
 
 function _sendClientReply({ bookingId, name, email, service }) {
   const firstName = name.split(' ')[0];
-  const html = `
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<style>
-  body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f4f4;margin:0;padding:20px;}
-  .card{background:#fff;max-width:560px;margin:0 auto;border-radius:12px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,.08);}
-  .header{background:#1A1818;color:#E8E4E0;padding:28px 32px;text-align:center;}
-  .logo{font-size:20px;font-weight:800;letter-spacing:1px;}
-  .dot{color:#C9A96E;}
-  .body{padding:32px;}
-  .body h2{margin:0 0 16px;font-size:22px;font-weight:700;color:#1A1818;}
-  .body p{font-size:15px;color:#444;line-height:1.65;margin:0 0 14px;}
-  .booking-id{background:#f5f3f0;border-left:4px solid #1A1818;padding:14px 18px;border-radius:0 8px 8px 0;
-              font-family:monospace;font-size:16px;font-weight:700;color:#1A1818;margin:18px 0;}
-  .steps{margin:20px 0;padding:0;list-style:none;}
-  .steps li{padding:8px 0;font-size:14px;color:#555;display:flex;gap:10px;}
-  .steps li::before{content:'';display:none;}
-  .step-num{background:#1A1818;color:#E8E4E0;border-radius:50%;width:22px;height:22px;
-            display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
-  .cta{background:#1A1818;color:#E8E4E0;text-decoration:none;border-radius:8px;
-       padding:14px 28px;font-size:14px;font-weight:600;display:inline-block;margin:8px 0;}
-  .footer{background:#f7f7f7;padding:18px 32px;font-size:11px;color:#aaa;border-top:1px solid #eee;text-align:center;}
-</style>
-</head>
-<body>
-<div class="card">
-  <div class="header">
-    <div class="logo">ARSH<span class="dot">.</span>DEV</div>
-    <p style="margin:8px 0 0;font-size:13px;opacity:.7;">Creative Studio · Vadodara, India</p>
-  </div>
-  <div class="body">
-    <h2>Hey ${esc(firstName)}, we got your booking! 🎉</h2>
-    <p>Thanks for reaching out about <strong>${esc(service)}</strong>. We've received your request and will get back to you personally within <strong>24 hours</strong>.</p>
-    <p style="font-size:13px;color:#888;">Your Booking ID:</p>
-    <div class="booking-id">${esc(bookingId)}</div>
-    <p>Here's what happens next:</p>
-    <ul class="steps">
-      <li><span class="step-num">1</span> We review your project details carefully.</li>
-      <li><span class="step-num">2</span> We'll reach out at your preferred time (or within 24 hrs).</li>
-      <li><span class="step-num">3</span> We'll set up a free discovery call to understand your vision.</li>
-      <li><span class="step-num">4</span> You'll receive a custom proposal within 48 hrs of the call.</li>
-    </ul>
-    <p>Got questions right now? Just reply to this email — it goes straight to us. No bots, no ticketing systems.</p>
-    <a href="mailto:${OWNER_EMAIL}" class="cta">✉️ Reply to this email</a>
-    <p style="font-size:12px;color:#aaa;margin-top:20px;">If we don't reach you within 24 hours, please check your spam folder or WhatsApp us directly.</p>
-  </div>
-  <div class="footer">
-    ARSH.DEV Studio · <a href="mailto:${OWNER_EMAIL}" style="color:#888;">${OWNER_EMAIL}</a><br/>
-    Vadodara, Gujarat, India
-  </div>
-</div>
-</body>
-</html>`;
+
+  // Plain-text version — this is the PRIMARY email body.
+  // Plain text emails have much higher inbox delivery rate than heavy HTML.
+  const plainText =
+    'Hi ' + firstName + ',\n\n' +
+    'Thanks for reaching out to ARSH.DEV!\n\n' +
+    'We have received your enquiry about ' + service + ' and will personally get back to you within 24 hours.\n\n' +
+    'Your reference number: ' + bookingId + '\n\n' +
+    'What happens next:\n' +
+    '1. We review your project details\n' +
+    '2. We reach out at your preferred time (within 24 hours)\n' +
+    '3. Quick discovery call to understand your vision\n' +
+    '4. Custom proposal sent within 48 hours of the call\n\n' +
+    'Got a question right now? Just reply to this email — it comes straight to us.\n\n' +
+    'Looking forward to working with you,\n' +
+    'Krishna\n' +
+    'ARSH.DEV Studio\n' +
+    'arshdevstudio@gmail.com\n' +
+    'Vadodara, Gujarat, India\n\n' +
+    '---\n' +
+    'This message was sent because you submitted a project enquiry at arsh.dev.\n' +
+    'If this was not you, please ignore this email.';
+
+  // Minimal HTML — no heavy CSS, no dark backgrounds, no images.
+  // Looks like a real personal email, not a marketing blast.
+  const html =
+    '<div style="font-family:Arial,sans-serif;font-size:15px;color:#222;max-width:560px;line-height:1.6;">' +
+    '<p>Hi ' + esc(firstName) + ',</p>' +
+    '<p>Thanks for reaching out to <strong>ARSH.DEV</strong>!</p>' +
+    '<p>We have received your enquiry about <strong>' + esc(service) + '</strong> and will personally get back to you within <strong>24 hours</strong>.</p>' +
+    '<p style="margin:20px 0 6px;color:#666;font-size:13px;">Your reference number:</p>' +
+    '<p style="font-family:monospace;font-size:17px;font-weight:700;color:#111;background:#f5f5f5;display:inline-block;padding:8px 16px;border-radius:4px;">' + esc(bookingId) + '</p>' +
+    '<p style="margin-top:24px;"><strong>What happens next:</strong></p>' +
+    '<ol style="padding-left:20px;margin:8px 0;">' +
+    '<li style="margin-bottom:8px;">We review your project details</li>' +
+    '<li style="margin-bottom:8px;">We reach out at your preferred time (within 24 hrs)</li>' +
+    '<li style="margin-bottom:8px;">Quick discovery call to understand your vision</li>' +
+    '<li style="margin-bottom:8px;">Custom proposal sent within 48 hrs of the call</li>' +
+    '</ol>' +
+    '<p>Got a question right now? Just reply to this email — it comes straight to us.</p>' +
+    '<p>Looking forward to working with you,<br><strong>Krishna</strong><br>ARSH.DEV Studio<br>' +
+    '<a href="mailto:' + OWNER_EMAIL + '" style="color:#1a1818;">' + OWNER_EMAIL + '</a><br>' +
+    'Vadodara, Gujarat, India</p>' +
+    '<hr style="border:none;border-top:1px solid #eee;margin:24px 0;">' +
+    '<p style="font-size:12px;color:#999;">This message was sent because you submitted a project enquiry at arsh.dev.<br>' +
+    'If this was not you, please ignore this email.</p>' +
+    '</div>';
 
   GmailApp.sendEmail(
     email,
-    `We got your booking! 🎉 — ARSH.DEV (${bookingId})`,
-    `Hi ${firstName},\n\nWe received your booking for ${service}.\nYour Booking ID: ${bookingId}\n\nWe'll reply within 24 hours.\n\n— Team ARSH.DEV`,
+    'Re: Your project enquiry — ARSH.DEV (' + bookingId + ')',
+    plainText,
     {
       htmlBody: html,
       replyTo: OWNER_EMAIL,
-      name: 'ARSH.DEV Studio',
-      from: OWNER_EMAIL,
+      name: 'Krishna from ARSH.DEV',
     }
   );
 }
