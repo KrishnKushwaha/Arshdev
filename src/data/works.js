@@ -201,5 +201,7 @@ export const TEAM = [
     name: 'Sachin Chaubey',
     role: 'Co-Founder · Marketing',
     initials: 'SC',
+    avatar: '/team/sachin.jpg',
+    avatarPosition: 'center 45%',
   },
 ];
