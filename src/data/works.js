@@ -177,7 +177,7 @@ export const ABOUT = {
   ],
   stats: [
     { value: '20+', label: 'Projects shipped' },
-    { value: '2', label: 'Team members' },
+    { value: '3', label: 'Team members' },
     { value: '24h', label: 'Reply time' },
   ],
 };
@@ -196,5 +196,10 @@ export const TEAM = [
     initials: 'NU',
     avatar: '/team/nizam.jpg',
     avatarPosition: 'center 18%',
+  },
+  {
+    name: 'Sachin Chaubey',
+    role: 'Co-Founder · Marketing',
+    initials: 'SC',
   },
 ];

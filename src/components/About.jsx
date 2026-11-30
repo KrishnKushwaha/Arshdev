@@ -38,7 +38,7 @@ export default function About() {
             <h3 className="text-xs uppercase font-semibold tracking-wider text-fg/50 mb-6 mono">
               Core Team
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 max-w-4xl">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
               {TEAM.map((member, i) => (
                 <div
                   key={i}
