@@ -24,26 +24,6 @@ const PACKAGE_OPTIONS = {
   'Digital Marketing':  ['Social Media Management', 'SEO + Content', 'Paid Ads (Google/Meta)', 'Full-funnel Package', 'Not sure yet'],
 };
 
-const BUDGET_INR = [
-  'Under ₹25,000',
-  '₹25,000 – ₹50,000',
-  '₹50,000 – ₹1,00,000',
-  '₹1,00,000 – ₹2,50,000',
-  '₹2,50,000 – ₹5,00,000',
-  'Above ₹5,00,000',
-  'Let\'s discuss',
-];
-
-const BUDGET_USD = [
-  'Under $500',
-  '$500 – $1,500',
-  '$1,500 – $5,000',
-  '$5,000 – $10,000',
-  '$10,000 – $25,000',
-  'Above $25,000',
-  'Let\'s discuss',
-];
-
 const TIMELINE_OPTIONS = ['ASAP (< 2 weeks)', 'Within 1 month', '1–3 months', 'Flexible'];
 
 const HEARD_FROM_OPTIONS = [
@@ -103,7 +83,6 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
   const formRef   = useRef(null);
 
   // Form state
-  const [currency, setCurrency]       = useState('INR');
   const [service,  setService]        = useState(serviceProp || SERVICE_LABELS[0]);
   const [formData, setFormData]       = useState({
     name:        '',
@@ -111,7 +90,6 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
     countryCode: '+91',
     phone:       '',
     package:     '',
-    budget:      '',
     timeline:    '',
     callTime:    '',
     details:     '',
@@ -144,8 +122,6 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
       e.phone = 'Please enter a valid phone or WhatsApp number.';
     if (!service)
       e.service = 'Please select a service.';
-    if (!formData.budget)
-      e.budget = 'Please select a budget range.';
     setErrors(e);
 
     if (Object.keys(e).length > 0) {
@@ -191,7 +167,7 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
       phone:      `${formData.countryCode} ${formData.phone.trim()}`,
       service,
       package:    formData.package,
-      budget:     formData.budget ? `${currency} ${formData.budget}` : '',
+      budget:     '',
       timeline:   formData.timeline,
       callTime:   formData.callTime.trim(),
       details:    formData.details.trim(),
@@ -276,8 +252,6 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
     );
   }
 
-  // ── Budget options by currency ─────────────────────────────────────────────
-  const budgetList = currency === 'INR' ? BUDGET_INR : BUDGET_USD;
   const pkgOptions = PACKAGE_OPTIONS[service] || ['Not sure yet'];
 
   // ── Form ───────────────────────────────────────────────────────────────────
@@ -314,7 +288,7 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
             id={`${uid}-service`}
             value={service}
             data-field="service"
-            onChange={(ev) => { setService(ev.target.value); setFormData({ ...formData, package: '', budget: '' }); }}
+            onChange={(ev) => { setService(ev.target.value); setFormData({ ...formData, package: '' }); }}
             className="input"
             aria-invalid={Boolean(errors.service)}
           >
@@ -403,43 +377,6 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
           />
         </div>
         {errors.phone && <p id={`${uid}-phone-err`} className="err" role="alert">{errors.phone}</p>}
-      </div>
-
-      {/* ── Budget with INR / USD toggle ── */}
-      <div className="field">
-        <div className="flex items-center justify-between mb-2">
-          <span className="lbl mb-0">Project Budget *</span>
-          <div className="seg">
-            {['INR', 'USD'].map((cur) => (
-              <label key={cur}>
-                <input
-                  type="radio"
-                  name={`${uid}-currency`}
-                  value={cur}
-                  checked={currency === cur}
-                  onChange={() => { setCurrency(cur); setFormData({ ...formData, budget: '' }); }}
-                />
-                <span>{cur}</span>
-              </label>
-            ))}
-          </div>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-1" data-field="budget">
-          {budgetList.map((opt) => (
-            <label key={opt} className="opt">
-              <input
-                type="radio"
-                name={`${uid}-budget`}
-                value={opt}
-                checked={formData.budget === opt}
-                onChange={(ev) => { setFormData({ ...formData, budget: ev.target.value }); if (errors.budget) setErrors({ ...errors, budget: null }); }}
-                aria-invalid={Boolean(errors.budget)}
-              />
-              <span className="text-sm font-medium text-fg">{opt}</span>
-            </label>
-          ))}
-        </div>
-        {errors.budget && <p className="err" role="alert">{errors.budget}</p>}
       </div>
 
       {/* ── Timeline ── */}
@@ -581,12 +518,11 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
             setFormData({
               name: 'Test Client', email: 'arshdevstudio@gmail.com',
               countryCode: '+91', phone: '9925479830',
-              package: 'Starter (Landing Page)', budget: BUDGET_INR[2],
+              package: 'Starter (Landing Page)',
               timeline: 'Within 1 month', callTime: 'Evenings 6–9 PM IST',
               details: 'This is a dev test booking to verify the pipeline.', location: 'Vadodara, India',
               heardFrom: 'Google Search', website: '',
             });
-            setCurrency('INR');
           }}
           className="btn btn-outline text-[11px] py-1.5 px-3 opacity-50 hover:opacity-100 border-dashed"
         >

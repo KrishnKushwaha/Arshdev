@@ -127,13 +127,6 @@ export const SERVICES = [
 export const serviceById = (id) => SERVICES.find((s) => s.id === id);
 export const serviceByHash = (hash) => SERVICES.find((s) => s.hash === hash);
 
-/* Budget ranges shown in the booking form, per currency. */
-export const BUDGETS = {
-  USD: ['Under $500', '$500 – $1,500', '$1,500 – $5,000', '$5,000+'],
-  GBP: ['Under £400', '£400 – £1,200', '£1,200 – £4,000', '£4,000+'],
-  INR: ['Under ₹40,000', '₹40,000 – ₹1.25 lakh', '₹1.25 – ₹4 lakh', '₹4 lakh+'],
-};
-
 export const COUNTRY_CODES = [
   { code: '+91', label: 'IN +91' },
   { code: '+1', label: 'US/CA +1' },

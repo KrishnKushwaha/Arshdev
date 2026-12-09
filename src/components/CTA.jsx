@@ -15,7 +15,7 @@ export default function CTA({ onOpenBooking }) {
           </h2>
           <p className="text-fg/75 text-base sm:text-lg max-w-lg mb-8">
             Tell us what you're working on and what you want to achieve. We'll reply within 24 hours
-            with thoughts, scope and pricing.
+            with thoughts, scope and timeline.
           </p>
 
           <button
