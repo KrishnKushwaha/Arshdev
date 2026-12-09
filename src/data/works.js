@@ -73,7 +73,7 @@ export const SERVICES = [
       {
         title: 'Showreel Cut',
         client: 'Video Edit · Reference',
-        tools: ['Premiere Pro', 'After Effects'],
+        tools: ['CapCut'],
         video: '/works/video/reel-1.mp4',
       },
     ],
