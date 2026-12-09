@@ -24,8 +24,6 @@ const PACKAGE_OPTIONS = {
   'Digital Marketing':  ['Social Media Management', 'SEO + Content', 'Paid Ads (Google/Meta)', 'Full-funnel Package', 'Not sure yet'],
 };
 
-const TIMELINE_OPTIONS = ['ASAP (< 2 weeks)', 'Within 1 month', '1–3 months', 'Flexible'];
-
 const HEARD_FROM_OPTIONS = [
   'Google Search',
   'Instagram',
@@ -101,9 +99,7 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
   const [status,  setStatus]          = useState('idle');   // idle | sending | success | error
   const [bookingId, setBookingId]     = useState('');
   const [errorMsg, setErrorMsg]       = useState('');
-  const [charCount, setCharCount]     = useState(0);
 
-  const detailsMax = 3000;
   const isDev = import.meta.env.DEV;
 
   // Keep service in sync if parent changes (e.g. modal opens to a room)
@@ -379,25 +375,6 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
         {errors.phone && <p id={`${uid}-phone-err`} className="err" role="alert">{errors.phone}</p>}
       </div>
 
-      {/* ── Timeline ── */}
-      <div className="field">
-        <label>Timeline</label>
-        <div className="grid grid-cols-2 gap-2 mt-1">
-          {TIMELINE_OPTIONS.map((opt) => (
-            <label key={opt} className="opt">
-              <input
-                type="radio"
-                name={`${uid}-timeline`}
-                value={opt}
-                checked={formData.timeline === opt}
-                onChange={(ev) => setFormData({ ...formData, timeline: ev.target.value })}
-              />
-              <span className="text-sm font-medium text-fg">{opt}</span>
-            </label>
-          ))}
-        </div>
-      </div>
-
       {/* ── Preferred call time ── */}
       <div className="field">
         <label htmlFor={`${uid}-calltime`}>Preferred Call Time <span className="text-fg/40 font-normal">(optional)</span></label>
@@ -409,23 +386,6 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
           onChange={(ev) => setFormData({ ...formData, callTime: ev.target.value })}
           className="input"
         />
-      </div>
-
-      {/* ── Project details ── */}
-      <div className="field">
-        <label htmlFor={`${uid}-details`}>
-          Project Details <span className="text-fg/40 font-normal">(optional, max {detailsMax} chars)</span>
-        </label>
-        <textarea
-          id={`${uid}-details`}
-          rows={4}
-          placeholder="Tell us about your project — goals, references, what you've tried before…"
-          value={formData.details}
-          maxLength={detailsMax}
-          onChange={(ev) => { setFormData({ ...formData, details: ev.target.value }); setCharCount(ev.target.value.length); }}
-          className="input resize-none"
-        />
-        <p className="text-[11px] text-fg/40 text-right mt-1 mono">{charCount}/{detailsMax}</p>
       </div>
 
       {/* ── Location ── */}
