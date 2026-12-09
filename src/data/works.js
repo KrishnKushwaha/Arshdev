@@ -8,7 +8,7 @@
    • Video projects: `video` is an .mp4 URL (hover preview), `poster` the still.
    • App projects: `screens` is an array of 1-3 phone screenshots.
    ═══════════════════════════════════════════════════════════════════════════ */
-import { siteShot, designArt } from '../lib/placeholder.js';
+import { siteShot } from '../lib/placeholder.js';
 import { BRAND, DOORS_CONFIG, ACCENT_COLORS } from '../config/brand.js';
 
 export const AGENCY = {
@@ -101,12 +101,6 @@ export const SERVICES = [
       { title: 'Lifestyle Fitness', client: 'Social Ad · Banner', tools: ['Photoshop'], kind: 'grid', thumb: '/works/graphic/design-1.jpg' },
       { title: 'Natural Onion Oil', client: 'Packaging & Mockup', tools: ['Photoshop', 'Illustrator'], kind: 'poster', thumb: '/works/graphic/design-2.jpg' },
       { title: 'Headphones Campaign', client: 'Product Ad Poster', tools: ['Photoshop'], kind: 'poster', thumb: '/works/graphic/design-3.jpg' },
-      { title: 'Halo', client: 'Logo mark', tools: ['Illustrator'], kind: 'logo', thumb: designArt('halo', C.graphic, 'logo', 'halo') },
-      { title: 'Neon Nights', client: 'Event poster', tools: ['Photoshop', 'Illustrator'], kind: 'poster', thumb: designArt('neon', C.graphic, 'poster', 'NEON') },
-      { title: 'Verde Kit', client: 'Brand kit', tools: ['Figma', 'Illustrator'], kind: 'grid', thumb: designArt('verde', C.graphic, 'grid', 'Verde brand kit') },
-      { title: 'Prism', client: 'Logo mark', tools: ['Illustrator'], kind: 'logo', thumb: designArt('prism', C.graphic, 'logo', 'prism') },
-      { title: 'Sol Social', client: 'Social creatives', tools: ['Canva', 'Photoshop'], kind: 'grid', thumb: designArt('sol', C.graphic, 'grid', 'Sol — 30 posts') },
-      { title: 'Wave Fest', client: 'Festival poster', tools: ['Illustrator'], kind: 'poster', thumb: designArt('wave', C.graphic, 'poster', 'WAVE') },
     ],
   },
   {
