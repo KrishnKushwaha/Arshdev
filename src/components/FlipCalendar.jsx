@@ -5,7 +5,6 @@ const WORDS = [
   { text: 'Websites', color: '#2B3A55' },
   { text: 'Videos', color: '#6B2E3A' },
   { text: 'Graphic Design', color: '#B5562E' },
-  { text: 'Apps', color: '#5E7A64' },
   { text: 'Marketing', color: '#B8771B' },
 ];
 

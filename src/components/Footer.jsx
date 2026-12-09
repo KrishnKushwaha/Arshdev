@@ -19,7 +19,7 @@ export default function Footer({ onSelectDoor, onOpenBooking }) {
               Need something built? Let's make it happen.
             </h3>
             <p className="text-neutral-400 text-sm sm:text-base leading-relaxed mb-6">
-              Websites, videos, brands and apps. Directly from the people who make them.
+              Websites, videos, brands and growth. Directly from the people who make them.
             </p>
             <button
               type="button"

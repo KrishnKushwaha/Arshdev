@@ -14,7 +14,6 @@ const SERVICE_LABELS = [
   'Web Development',
   'Video Editing',
   'Graphic Design',
-  'App Development',
   'Digital Marketing',
 ];
 
@@ -22,7 +21,6 @@ const PACKAGE_OPTIONS = {
   'Web Development':    ['Starter (Landing Page)', 'Business (Multi-page)', 'Web App / Portal', 'E-commerce', 'Not sure yet'],
   'Video Editing':      ['Short-form Reel', 'Brand Film', 'Product Video', 'YouTube Series', 'Not sure yet'],
   'Graphic Design':     ['Logo + Brand Kit', 'Social Media Pack', 'UI/UX Design', 'Print Materials', 'Not sure yet'],
-  'App Development':    ['MVP (1 Platform)', 'Cross-platform App', 'Full Product', 'Not sure yet'],
   'Digital Marketing':  ['Social Media Management', 'SEO + Content', 'Paid Ads (Google/Meta)', 'Full-funnel Package', 'Not sure yet'],
 };
 

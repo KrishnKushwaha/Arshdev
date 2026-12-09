@@ -8,7 +8,7 @@
    • Video projects: `video` is an .mp4 URL (hover preview), `poster` the still.
    • App projects: `screens` is an array of 1-3 phone screenshots.
    ═══════════════════════════════════════════════════════════════════════════ */
-import { siteShot, videoPoster, designArt, appScreen } from '../lib/placeholder.js';
+import { siteShot, videoPoster, designArt } from '../lib/placeholder.js';
 import { BRAND, DOORS_CONFIG, ACCENT_COLORS } from '../config/brand.js';
 
 export const AGENCY = {
@@ -103,36 +103,15 @@ export const SERVICES = [
   },
   {
     id: DOORS_CONFIG[3].id,
-    hash: 'app',
+    hash: 'marketing',
     label: DOORS_CONFIG[3].name,
     tag: DOORS_CONFIG[3].tag,
     plate: DOORS_CONFIG[3].name,
-    accent: ACCENT_COLORS.app.lightMode.hex,
-    accentDark: ACCENT_COLORS.app.darkMode.hex,
-    accentVar: ACCENT_COLORS.app.cssVar,
-    oneLiner: DOORS_CONFIG[3].description,
-    hoverCopy: DOORS_CONFIG[3].hoverCopy,
-    intro:
-      'We scope, design and ship mobile apps people actually keep on their home screen: cross-platform or native, tested on real devices.',
-    points: ['Product scoping', 'iOS & Android', 'Flutter / React Native', 'Store launch'],
-    projects: [
-      { title: 'FitPulse', client: 'Fitness tracker', tools: ['Flutter', 'Firebase'], screens: [appScreen('fit', C.app, 'FitPulse'), appScreen('fit', C.app, '', 1), appScreen('fit', C.app, '', 2)] },
-      { title: 'Spendwise', client: 'Finance app', tools: ['React Native', 'Expo'], screens: [appScreen('spend', C.app, 'Spendwise'), appScreen('spend', C.app, '', 1)] },
-      { title: 'Plantly', client: 'Plant care', tools: ['SwiftUI'], screens: [appScreen('plant', C.app, 'Plantly'), appScreen('plant', C.app, '', 2)] },
-      { title: 'Rydr', client: 'Ride booking', tools: ['Kotlin', 'Maps SDK'], screens: [appScreen('rydr', C.app, 'Rydr'), appScreen('rydr', C.app, '', 1)] },
-    ],
-  },
-  {
-    id: DOORS_CONFIG[4].id,
-    hash: 'marketing',
-    label: DOORS_CONFIG[4].name,
-    tag: DOORS_CONFIG[4].tag,
-    plate: DOORS_CONFIG[4].name,
     accent: ACCENT_COLORS.marketing.lightMode.hex,
     accentDark: ACCENT_COLORS.marketing.darkMode.hex,
     accentVar: ACCENT_COLORS.marketing.cssVar,
-    oneLiner: DOORS_CONFIG[4].description,
-    hoverCopy: DOORS_CONFIG[4].hoverCopy,
+    oneLiner: DOORS_CONFIG[3].description,
+    hoverCopy: DOORS_CONFIG[3].hoverCopy,
     intro:
       'Performance marketing, viral content distribution, and SEO systems engineered to turn attention into sustainable, high-margin revenue.',
     points: ['Meta & Google Ads', 'Content Distribution', 'SEO & Funnel Optimization', 'Analytics & Attribution'],

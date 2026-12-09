@@ -120,7 +120,7 @@ export default function Preloader({ onComplete }) {
           <span>
             <strong className="text-neutral-100 font-semibold">{AGENCY.name}</strong> · Studio
           </span>
-          <span className="hidden sm:inline">Web · Video · Graphic · App</span>
+          <span className="hidden sm:inline">Web · Video · Graphic · Marketing</span>
         </div>
 
         <div className="flex justify-between items-end gap-6">

@@ -270,20 +270,9 @@ export const BRAND = {
       accentKey: 'graphic'
     },
     {
-      id: 'app',
-      hash: '#app',
-      index: 4,
-      name: 'App Development',
-      tag: 'iOS & Android Products',
-      shortTitle: 'Apps',
-      description: 'Fluid iOS and Android applications engineered for daily use.',
-      hoverCopy: 'Launch the app laboratory →',
-      accentKey: 'app'
-    },
-    {
       id: 'marketing',
       hash: '#marketing',
-      index: 5,
+      index: 4,
       name: 'Digital Marketing',
       tag: 'Growth & Performance',
       shortTitle: 'Marketing',
@@ -303,9 +292,9 @@ export const BRAND = {
    * 6. SEO METADATA (Under 60 chars title, under 160 chars description)
    * ───────────────────────────────────────────────────────────────────────── */
   seo: {
-    metaTitle: 'ARSH.DEV — Websites, Media, Brands, Apps & Growth', // 48 characters (< 60)
+    metaTitle: 'ARSH.DEV — Websites, Video, Design & Growth', // 44 characters (< 60)
     metaDescription:
-      'ARSH.DEV is a creative studio crafting websites, videos, brand design, apps, and digital marketing for ambitious teams in India and worldwide.', // 143 characters (< 160)
+      'ARSH.DEV is a creative studio crafting websites, videos, brand design, and digital marketing for ambitious teams in India and worldwide.', // 137 characters (< 160)
     themeColors: {
       light: '#E8E4E0',
       dark: '#1A1818'

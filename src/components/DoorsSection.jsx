@@ -133,7 +133,7 @@ export default function DoorsSection({ onSelectDoor, activeDoorId, sectionRef: e
 
           {/* Subheading / Micro-description */}
           <p className="text-sm sm:text-base text-fg/60 max-w-md text-center mb-6">
-            Five disciplines, five doors. Choose a door to enter our studio.
+            Four disciplines, four doors. Choose a door to enter our studio.
           </p>
 
           {/* Interactive Info Panel on hover */}
