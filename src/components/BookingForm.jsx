@@ -261,7 +261,7 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="field">
           <label htmlFor={`${uid}-name`}>
-            Your name <span className="text-[#E3B857]">*</span>
+            Your name <span className="text-fg/60">*</span>
           </label>
           <input
             id={`${uid}-name`}
@@ -280,7 +280,7 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
 
         <div className="field">
           <label htmlFor={`${uid}-phone`}>
-            Phone / WhatsApp <span className="text-[#E3B857]">*</span>
+            Phone / WhatsApp <span className="text-fg/60">*</span>
           </label>
           <div className="grid grid-cols-[92px_1fr] gap-2">
             <select
@@ -315,7 +315,7 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="field">
           <label htmlFor={`${uid}-email`}>
-            Email <span className="text-[#E3B857]">*</span>
+            Email <span className="text-fg/60">*</span>
           </label>
           <input
             id={`${uid}-email`}
@@ -350,7 +350,7 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
       {/* ── Row 3: What do you need? (Pill chips) ── */}
       <div className="field">
         <span className="lbl">
-          What do you need? <span className="text-[#E3B857]">*</span>
+          What do you need? <span className="text-fg/60">*</span>
         </span>
         <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Service">
           {(serviceProp ? [serviceProp] : SERVICE_LABELS).map((s) => {

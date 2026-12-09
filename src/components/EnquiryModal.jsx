@@ -34,7 +34,7 @@ export default function EnquiryModal({ isOpen, onClose }) {
       aria-labelledby="modal-title"
     >
       <div
-        className="w-full max-w-2xl max-h-[92vh] overflow-y-auto bg-panel rounded-t-3xl sm:rounded-3xl p-6 sm:p-9 shadow-2xl relative border border-[#E3B857]/25"
+        className="w-full max-w-2xl max-h-[92vh] overflow-y-auto bg-panel rounded-t-3xl sm:rounded-3xl p-6 sm:p-9 shadow-2xl relative border border-line"
         data-lenis-prevent
         onClick={(e) => e.stopPropagation()}
       >
@@ -53,7 +53,7 @@ export default function EnquiryModal({ isOpen, onClose }) {
         <div className="mb-6 pr-10">
           <h2 id="modal-title" className="text-2xl sm:text-4xl font-bold tracking-tight text-fg leading-tight">
             Tell us about{' '}
-            <span className="font-serif italic font-normal text-[#D4A243]">your project.</span>
+            <span className="font-serif italic font-normal text-fg/65">your project.</span>
           </h2>
           <p className="text-xs sm:text-sm text-fg/65 mt-1.5">
             Leave your details and we&apos;ll get back to you within 24 hours.

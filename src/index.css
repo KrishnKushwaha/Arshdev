@@ -908,8 +908,8 @@ select.input { appearance: none; background-image: url("data:image/svg+xml,%3Csv
   font-size: 0.9rem;
 }
 .book-form .input:focus {
-  border-color: var(--book-accent, #E3B857);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--book-accent, #E3B857) 25%, transparent);
+  border-color: var(--acc-txt, rgb(var(--fg)));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-hex, rgb(var(--fg))) 16%, transparent);
 }
 .book-form .field label,
 .book-form .lbl {
@@ -937,9 +937,9 @@ select.input { appearance: none; background-image: url("data:image/svg+xml,%3Csv
   color: rgb(var(--fg));
 }
 .pill-chip.on {
-  border-color: var(--book-accent, #E3B857);
-  background: color-mix(in srgb, var(--book-accent, #E3B857) 18%, transparent);
-  color: rgb(var(--fg));
+  border-color: var(--acc-txt, rgb(var(--fg)));
+  background: var(--acc-txt, rgb(var(--fg)));
+  color: rgb(var(--bg));
   font-weight: 600;
 }
 .btn-book {
@@ -952,9 +952,9 @@ select.input { appearance: none; background-image: url("data:image/svg+xml,%3Csv
   border-radius: 9999px;
   font-size: 0.9375rem;
   font-weight: 600;
-  background: var(--book-accent, #E3B857);
-  color: #1A1818;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s;
+  background: var(--acc-txt, rgb(var(--fg)));
+  color: rgb(var(--bg));
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s;
 }
 .btn-book:hover:not(:disabled) {
   transform: translateY(-1px);
