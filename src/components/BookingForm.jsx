@@ -1,12 +1,12 @@
 /**
- * BookingForm — ARSH.DEV
+ * BookingForm — ARSHSTUDIO.DEV
  * Fully wired to Google Apps Script backend via VITE_BOOKING_ENDPOINT.
  * Usage:
  *   <BookingForm service="Web Development" sourceRoom="#web" />
- *   <BookingForm /> ← shows service selector (from navbar modal)
+ *   <BookingForm /> ← shows service pill selector (from navbar modal)
  */
 import React, { useState, useEffect, useRef, useId } from 'react';
-import { SERVICES, AGENCY } from '../data/works';
+import { AGENCY } from '../data/works';
 
 // ─── Static option lists ──────────────────────────────────────────────────────
 
@@ -18,10 +18,10 @@ const SERVICE_LABELS = [
 ];
 
 const PACKAGE_OPTIONS = {
-  'Web Development':    ['Starter (Landing Page)', 'Business (Multi-page)', 'Web App / Portal', 'E-commerce', 'Not sure yet'],
-  'Video Editing':      ['Short-form Reel', 'Brand Film', 'Product Video', 'YouTube Series', 'Not sure yet'],
-  'Graphic Design':     ['Logo + Brand Kit', 'Social Media Pack', 'UI/UX Design', 'Print Materials', 'Not sure yet'],
-  'Digital Marketing':  ['Social Media Management', 'SEO + Content', 'Paid Ads (Google/Meta)', 'Full-funnel Package', 'Not sure yet'],
+  'Web Development':   ['Starter (Landing Page)', 'Business (Multi-page)', 'Web App / Portal', 'E-commerce', 'Not sure yet'],
+  'Video Editing':     ['Short-form Reel', 'Brand Film', 'Product Video', 'YouTube Series', 'Not sure yet'],
+  'Graphic Design':    ['Logo + Brand Kit', 'Social Media Pack', 'UI/UX Design', 'Print Materials', 'Not sure yet'],
+  'Digital Marketing': ['Social Media Management', 'SEO + Content', 'Paid Ads (Google/Meta)', 'Full-funnel Package', 'Not sure yet'],
 };
 
 const HEARD_FROM_OPTIONS = [
@@ -35,74 +35,70 @@ const HEARD_FROM_OPTIONS = [
 ];
 
 const COUNTRY_CODES = [
-  { code: '+91',  label: '🇮🇳 +91 (India)' },
-  { code: '+1',   label: '🇺🇸 +1 (US/Canada)' },
-  { code: '+44',  label: '🇬🇧 +44 (UK)' },
-  { code: '+971', label: '🇦🇪 +971 (UAE)' },
-  { code: '+65',  label: '🇸🇬 +65 (Singapore)' },
-  { code: '+61',  label: '🇦🇺 +61 (Australia)' },
-  { code: '+49',  label: '🇩🇪 +49 (Germany)' },
-  { code: '+33',  label: '🇫🇷 +33 (France)' },
-  { code: '+81',  label: '🇯🇵 +81 (Japan)' },
-  { code: '+86',  label: '🇨🇳 +86 (China)' },
-  { code: '+92',  label: '🇵🇰 +92 (Pakistan)' },
-  { code: '+880', label: '🇧🇩 +880 (Bangladesh)' },
-  { code: '+977', label: '🇳🇵 +977 (Nepal)' },
-  { code: '+94',  label: '🇱🇰 +94 (Sri Lanka)' },
-  { code: '+60',  label: '🇲🇾 +60 (Malaysia)' },
-  { code: '+27',  label: '🇿🇦 +27 (South Africa)' },
-  { code: '+55',  label: '🇧🇷 +55 (Brazil)' },
-  { code: '+52',  label: '🇲🇽 +52 (Mexico)' },
-  { code: '+7',   label: '🇷🇺 +7 (Russia)' },
-  { code: '+82',  label: '🇰🇷 +82 (South Korea)' },
+  { code: '+91',  label: '🇮🇳 +91' },
+  { code: '+1',   label: '🇺🇸 +1' },
+  { code: '+44',  label: '🇬🇧 +44' },
+  { code: '+971', label: '🇦🇪 +971' },
+  { code: '+65',  label: '🇸🇬 +65' },
+  { code: '+61',  label: '🇦🇺 +61' },
+  { code: '+49',  label: '🇩🇪 +49' },
+  { code: '+33',  label: '🇫🇷 +33' },
+  { code: '+81',  label: '🇯🇵 +81' },
+  { code: '+86',  label: '🇨🇳 +86' },
+  { code: '+92',  label: '🇵🇰 +92' },
+  { code: '+880', label: '🇧🇩 +880' },
+  { code: '+977', label: '🇳🇵 +977' },
+  { code: '+94',  label: '🇱🇰 +94' },
+  { code: '+60',  label: '🇲🇾 +60' },
+  { code: '+27',  label: '🇿🇦 +27' },
+  { code: '+55',  label: '🇧🇷 +55' },
+  { code: '+52',  label: '🇲🇽 +52' },
+  { code: '+7',   label: '🇷🇺 +7' },
+  { code: '+82',  label: '🇰🇷 +82' },
 ];
 
 // ─── Booking ID generator ─────────────────────────────────────────────────────
 
 function generateBookingId() {
-  const now   = new Date();
-  const yyyy  = now.getFullYear();
-  const mm    = String(now.getMonth() + 1).padStart(2, '0');
-  const dd    = String(now.getDate()).padStart(2, '0');
-  const rand  = Math.random().toString(36).slice(2, 6).toUpperCase();
+  const now  = new Date();
+  const yyyy = now.getFullYear();
+  const mm   = String(now.getMonth() + 1).padStart(2, '0');
+  const dd   = String(now.getDate()).padStart(2, '0');
+  const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
   return `ARSH-${yyyy}${mm}${dd}-${rand}`;
 }
 
 // ─── Main component ───────────────────────────────────────────────────────────
 
 /**
- * @param {string}   service    - Pre-selected service label (optional)
- * @param {string}   sourceRoom - Hash of the room, e.g. "#web" (optional)
+ * @param {string}   service     - Pre-selected service label (optional)
+ * @param {string}   sourceRoom  - Hash of the room, e.g. "#web" (optional)
  * @param {function} onSubmitted - Called on success (optional)
  */
 export default function BookingForm({ service: serviceProp, sourceRoom = '', onSubmitted }) {
-  const uid = useId();         // stable unique IDs for labels
+  const uid = useId();
   const mountTime = useRef(Date.now());
   const formRef   = useRef(null);
 
-  // Form state
-  const [service,  setService]        = useState(serviceProp || SERVICE_LABELS[0]);
-  const [formData, setFormData]       = useState({
+  const [service, setService] = useState(serviceProp || SERVICE_LABELS[0]);
+  const [formData, setFormData] = useState({
     name:        '',
     email:       '',
     countryCode: '+91',
     phone:       '',
     package:     '',
-    timeline:    '',
     callTime:    '',
-    details:     '',
     location:    '',
     heardFrom:   '',
-    website:     '',  // ← honeypot (never shown to users)
+    website:     '', // honeypot
   });
-  const [errors,  setErrors]          = useState({});
-  const [status,  setStatus]          = useState('idle');   // idle | sending | success | error
-  const [bookingId, setBookingId]     = useState('');
-  const [errorMsg, setErrorMsg]       = useState('');
+  const [errors, setErrors]       = useState({});
+  const [status, setStatus]       = useState('idle'); // idle | sending | success | error
+  const [bookingId, setBookingId] = useState('');
+  const [errorMsg, setErrorMsg]   = useState('');
 
   const isDev = import.meta.env.DEV;
 
-  // Keep service in sync if parent changes (e.g. modal opens to a room)
   useEffect(() => {
     if (serviceProp) setService(serviceProp);
   }, [serviceProp]);
@@ -121,7 +117,6 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
     setErrors(e);
 
     if (Object.keys(e).length > 0) {
-      // Focus the first field with an error
       const firstKey = Object.keys(e)[0];
       const el = formRef.current?.querySelector(`[data-field="${firstKey}"]`);
       el?.focus();
@@ -133,9 +128,8 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
   // ── Submit ─────────────────────────────────────────────────────────────────
   async function handleSubmit(e) {
     e.preventDefault();
-    if (status === 'sending') return;  // block double-clicks
+    if (status === 'sending') return;
 
-    // Honeypot check (silent fake success for bots)
     if (formData.website && formData.website.trim() !== '') {
       setStatus('success');
       setBookingId('ARSH-BOT-REJECTED');
@@ -164,16 +158,16 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
       service,
       package:    formData.package,
       budget:     '',
-      timeline:   formData.timeline,
+      timeline:   '',
       callTime:   formData.callTime.trim(),
-      details:    formData.details.trim(),
+      details:    '',
       sourceRoom,
       pageUrl:    window.location.href,
       location:   formData.location.trim(),
       heardFrom:  formData.heardFrom,
       timezone:   Intl.DateTimeFormat().resolvedOptions().timeZone || '',
       elapsedMs,
-      website:    formData.website,  // honeypot
+      website:    formData.website,
     };
 
     const controller = new AbortController();
@@ -182,7 +176,6 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
     try {
       const res = await fetch(endpoint, {
         method:  'POST',
-        // Using text/plain to avoid CORS preflight (Apps Script limitation)
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body:    JSON.stringify(payload),
         signal:  controller.signal,
@@ -213,53 +206,46 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
   if (status === 'success') {
     return (
       <div
-        className="card p-8 sm:p-12 text-center max-w-xl mx-auto flex flex-col items-center gap-4"
+        className="card p-8 sm:p-10 text-center max-w-xl mx-auto flex flex-col items-center gap-4"
         style={{ animation: 'fadeIn 0.4s ease' }}
         role="alert"
         aria-live="polite"
       >
-        <div className="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-3xl mb-2">
+        <div className="w-14 h-14 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-2xl">
           ✓
         </div>
-        <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-fg">
+        <h3 className="text-2xl font-bold tracking-tight text-fg">
           Booking received!
         </h3>
-        <p className="text-fg/75 text-sm sm:text-base leading-relaxed">
-          Thanks for your interest in <strong>{service}</strong>. We'll reply to{' '}
+        <p className="text-fg/75 text-sm leading-relaxed">
+          Thanks for your interest in <strong>{service}</strong>. We&apos;ll reply to{' '}
           <strong>{formData.email}</strong> within <strong>24 hours</strong>.
         </p>
         {bookingId && (
-          <div className="bg-fg/5 border border-line rounded-xl px-5 py-3 font-mono text-sm font-bold text-fg tracking-wider">
+          <div className="bg-fg/5 border border-line rounded-xl px-5 py-2.5 font-mono text-sm font-bold text-fg tracking-wider">
             {bookingId}
           </div>
         )}
         <p className="text-xs text-fg/50 max-w-sm">
           Save this ID for reference. A confirmation email is on its way from{' '}
           <strong>arshdevstudio@gmail.com</strong> — please add it to your contacts
-          or check your <strong>spam / junk folder</strong> if you don't see it in 5 minutes.
+          or check your <strong>spam / junk folder</strong> if you don&apos;t see it in 5 minutes.
         </p>
-        <a
-          href={`mailto:${AGENCY.email}`}
-          className="text-xs text-fg/60 underline mt-1"
-        >
-          Questions? Email us directly
-        </a>
       </div>
     );
   }
 
   const pkgOptions = PACKAGE_OPTIONS[service] || ['Not sure yet'];
 
-  // ── Form ───────────────────────────────────────────────────────────────────
   return (
     <form
       ref={formRef}
       onSubmit={handleSubmit}
       noValidate
-      className="max-w-xl mx-auto flex flex-col gap-5"
+      className="book-form max-w-2xl mx-auto flex flex-col gap-5"
       aria-label="Booking form"
     >
-      {/* ── Honeypot (absolutely hidden, never touched by real users) ── */}
+      {/* ── Honeypot ── */}
       <input
         type="text"
         name="website"
@@ -271,156 +257,188 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
         onChange={(ev) => setFormData({ ...formData, website: ev.target.value })}
       />
 
-      {/* ── Service selector / badge ── */}
-      {serviceProp ? (
-        <div className="flex items-center justify-between p-3.5 rounded-xl bg-fg/5 border border-line">
-          <span className="text-xs font-semibold uppercase tracking-wider text-fg/60">Service</span>
-          <span className="text-xs font-bold px-3 py-1 rounded-full bg-fg text-bg">{service}</span>
-        </div>
-      ) : (
+      {/* ── Row 1: Your name* + Phone / WhatsApp* ── */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="field">
-          <label htmlFor={`${uid}-service`}>Service *</label>
-          <select
-            id={`${uid}-service`}
-            value={service}
-            data-field="service"
-            onChange={(ev) => { setService(ev.target.value); setFormData({ ...formData, package: '' }); }}
-            className="input"
-            aria-invalid={Boolean(errors.service)}
-          >
-            {SERVICE_LABELS.map((s) => <option key={s} value={s}>{s}</option>)}
-          </select>
-          {errors.service && <p className="err" role="alert">{errors.service}</p>}
-        </div>
-      )}
-
-      {/* ── Package ── */}
-      <div className="field">
-        <label htmlFor={`${uid}-package`}>Package <span className="text-fg/40 font-normal">(optional)</span></label>
-        <select
-          id={`${uid}-package`}
-          value={formData.package}
-          onChange={(ev) => setFormData({ ...formData, package: ev.target.value })}
-          className="input"
-        >
-          <option value="">Select a package…</option>
-          {pkgOptions.map((p) => <option key={p} value={p}>{p}</option>)}
-        </select>
-      </div>
-
-      {/* ── Name ── */}
-      <div className="field">
-        <label htmlFor={`${uid}-name`}>Full Name *</label>
-        <input
-          id={`${uid}-name`}
-          type="text"
-          autoComplete="name"
-          placeholder="e.g. Alex Sharma"
-          value={formData.name}
-          data-field="name"
-          onChange={(ev) => { setFormData({ ...formData, name: ev.target.value }); if (errors.name) setErrors({ ...errors, name: null }); }}
-          className="input"
-          aria-invalid={Boolean(errors.name)}
-          aria-describedby={errors.name ? `${uid}-name-err` : undefined}
-        />
-        {errors.name && <p id={`${uid}-name-err`} className="err" role="alert">{errors.name}</p>}
-      </div>
-
-      {/* ── Email ── */}
-      <div className="field">
-        <label htmlFor={`${uid}-email`}>Email Address *</label>
-        <input
-          id={`${uid}-email`}
-          type="email"
-          autoComplete="email"
-          placeholder="alex@company.com"
-          value={formData.email}
-          data-field="email"
-          onChange={(ev) => { setFormData({ ...formData, email: ev.target.value }); if (errors.email) setErrors({ ...errors, email: null }); }}
-          className="input"
-          aria-invalid={Boolean(errors.email)}
-          aria-describedby={errors.email ? `${uid}-email-err` : undefined}
-        />
-        {errors.email && <p id={`${uid}-email-err`} className="err" role="alert">{errors.email}</p>}
-      </div>
-
-      {/* ── Phone with country code ── */}
-      <div className="field">
-        <label htmlFor={`${uid}-phone`}>Phone / WhatsApp *</label>
-        <div className="phone-group">
-          <select
-            value={formData.countryCode}
-            onChange={(ev) => setFormData({ ...formData, countryCode: ev.target.value })}
-            className="input"
-            aria-label="Country dialling code"
-          >
-            {COUNTRY_CODES.map((c) => (
-              <option key={c.code} value={c.code} className="bg-panel text-fg">{c.label}</option>
-            ))}
-          </select>
+          <label htmlFor={`${uid}-name`}>
+            Your name <span className="text-[#E3B857]">*</span>
+          </label>
           <input
-            id={`${uid}-phone`}
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel-national"
-            placeholder="98765 43210"
-            value={formData.phone}
-            data-field="phone"
-            onChange={(ev) => { setFormData({ ...formData, phone: ev.target.value }); if (errors.phone) setErrors({ ...errors, phone: null }); }}
+            id={`${uid}-name`}
+            type="text"
+            autoComplete="name"
+            placeholder="Alex Sharma"
+            value={formData.name}
+            data-field="name"
+            onChange={(ev) => { setFormData({ ...formData, name: ev.target.value }); if (errors.name) setErrors({ ...errors, name: null }); }}
             className="input"
-            aria-invalid={Boolean(errors.phone)}
-            aria-describedby={errors.phone ? `${uid}-phone-err` : undefined}
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? `${uid}-name-err` : undefined}
+          />
+          {errors.name && <p id={`${uid}-name-err`} className="err" role="alert">{errors.name}</p>}
+        </div>
+
+        <div className="field">
+          <label htmlFor={`${uid}-phone`}>
+            Phone / WhatsApp <span className="text-[#E3B857]">*</span>
+          </label>
+          <div className="grid grid-cols-[92px_1fr] gap-2">
+            <select
+              value={formData.countryCode}
+              onChange={(ev) => setFormData({ ...formData, countryCode: ev.target.value })}
+              className="input px-2.5 text-xs"
+              aria-label="Country dialling code"
+            >
+              {COUNTRY_CODES.map((c) => (
+                <option key={c.code} value={c.code} className="bg-panel text-fg">{c.label}</option>
+              ))}
+            </select>
+            <input
+              id={`${uid}-phone`}
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel-national"
+              placeholder="98765 43210"
+              value={formData.phone}
+              data-field="phone"
+              onChange={(ev) => { setFormData({ ...formData, phone: ev.target.value }); if (errors.phone) setErrors({ ...errors, phone: null }); }}
+              className="input"
+              aria-invalid={Boolean(errors.phone)}
+              aria-describedby={errors.phone ? `${uid}-phone-err` : undefined}
+            />
+          </div>
+          {errors.phone && <p id={`${uid}-phone-err`} className="err" role="alert">{errors.phone}</p>}
+        </div>
+      </div>
+
+      {/* ── Row 2: Email* + Country / City ── */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="field">
+          <label htmlFor={`${uid}-email`}>
+            Email <span className="text-[#E3B857]">*</span>
+          </label>
+          <input
+            id={`${uid}-email`}
+            type="email"
+            autoComplete="email"
+            placeholder="alex@company.com"
+            value={formData.email}
+            data-field="email"
+            onChange={(ev) => { setFormData({ ...formData, email: ev.target.value }); if (errors.email) setErrors({ ...errors, email: null }); }}
+            className="input"
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? `${uid}-email-err` : undefined}
+          />
+          {errors.email && <p id={`${uid}-email-err`} className="err" role="alert">{errors.email}</p>}
+        </div>
+
+        <div className="field">
+          <label htmlFor={`${uid}-location`}>
+            Country / City <span className="text-fg/40 font-normal">(optional)</span>
+          </label>
+          <input
+            id={`${uid}-location`}
+            type="text"
+            placeholder="Mumbai, India"
+            value={formData.location}
+            onChange={(ev) => setFormData({ ...formData, location: ev.target.value })}
+            className="input"
           />
         </div>
-        {errors.phone && <p id={`${uid}-phone-err`} className="err" role="alert">{errors.phone}</p>}
       </div>
 
-      {/* ── Preferred call time ── */}
+      {/* ── Row 3: What do you need? (Pill chips) ── */}
       <div className="field">
-        <label htmlFor={`${uid}-calltime`}>Preferred Call Time <span className="text-fg/40 font-normal">(optional)</span></label>
-        <input
-          id={`${uid}-calltime`}
-          type="text"
-          placeholder="e.g. Weekday evenings 6–9 PM IST"
-          value={formData.callTime}
-          onChange={(ev) => setFormData({ ...formData, callTime: ev.target.value })}
-          className="input"
-        />
+        <span className="lbl">
+          What do you need? <span className="text-[#E3B857]">*</span>
+        </span>
+        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Service">
+          {(serviceProp ? [serviceProp] : SERVICE_LABELS).map((s) => {
+            const active = service === s;
+            return (
+              <button
+                key={s}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                onClick={() => {
+                  if (!serviceProp) {
+                    setService(s);
+                    setFormData({ ...formData, package: '' });
+                  }
+                }}
+                className={`pill-chip ${active ? 'on' : ''}`}
+              >
+                {s}
+              </button>
+            );
+          })}
+        </div>
+        {errors.service && <p className="err" role="alert">{errors.service}</p>}
       </div>
 
-      {/* ── Location ── */}
+      {/* ── Row 4: Package (Pill chips) ── */}
       <div className="field">
-        <label htmlFor={`${uid}-location`}>Country / City <span className="text-fg/40 font-normal">(optional)</span></label>
-        <input
-          id={`${uid}-location`}
-          type="text"
-          placeholder="e.g. Mumbai, India"
-          value={formData.location}
-          onChange={(ev) => setFormData({ ...formData, location: ev.target.value })}
-          className="input"
-        />
+        <span className="lbl">
+          Package <span className="text-fg/40 font-normal">(optional)</span>
+        </span>
+        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Package">
+          {pkgOptions.map((pkg) => {
+            const active = formData.package === pkg;
+            return (
+              <button
+                key={pkg}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                onClick={() => setFormData({ ...formData, package: active ? '' : pkg })}
+                className={`pill-chip ${active ? 'on' : ''}`}
+              >
+                {pkg}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* ── Heard from ── */}
-      <div className="field">
-        <label htmlFor={`${uid}-heard`}>How did you hear about us? <span className="text-fg/40 font-normal">(optional)</span></label>
-        <select
-          id={`${uid}-heard`}
-          value={formData.heardFrom}
-          onChange={(ev) => setFormData({ ...formData, heardFrom: ev.target.value })}
-          className="input"
-        >
-          <option value="">Select an option…</option>
-          {HEARD_FROM_OPTIONS.map((o) => <option key={o} value={o}>{o}</option>)}
-        </select>
+      {/* ── Row 5: Preferred Call Time + How did you hear about us? ── */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="field">
+          <label htmlFor={`${uid}-calltime`}>
+            Preferred Call Time <span className="text-fg/40 font-normal">(optional)</span>
+          </label>
+          <input
+            id={`${uid}-calltime`}
+            type="text"
+            placeholder="Evenings 6–9 PM IST"
+            value={formData.callTime}
+            onChange={(ev) => setFormData({ ...formData, callTime: ev.target.value })}
+            className="input"
+          />
+        </div>
+
+        <div className="field">
+          <label htmlFor={`${uid}-heard`}>
+            How did you hear about us? <span className="text-fg/40 font-normal">(optional)</span>
+          </label>
+          <select
+            id={`${uid}-heard`}
+            value={formData.heardFrom}
+            onChange={(ev) => setFormData({ ...formData, heardFrom: ev.target.value })}
+            className="input"
+          >
+            <option value="">Select an option…</option>
+            {HEARD_FROM_OPTIONS.map((o) => <option key={o} value={o}>{o}</option>)}
+          </select>
+        </div>
       </div>
 
-      {/* ── Global error (aria-live) ── */}
+      {/* ── Global error ── */}
       {errors.form && (
         <p className="err text-center" role="alert" aria-live="assertive">{errors.form}</p>
       )}
 
-      {/* ── Error state: show fallback links ── */}
+      {/* ── Error state: fallback links ── */}
       {status === 'error' && (
         <div
           className="rounded-xl border border-red-400/30 bg-red-500/5 p-4 flex flex-col gap-2"
@@ -451,23 +469,23 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="btn btn-dark justify-center py-3.5 px-6 text-sm font-semibold w-full mt-2"
+        className="btn-book mt-1"
       >
         {status === 'sending' ? (
           <span className="flex items-center gap-2">
             <span className="spinner" aria-hidden="true" />
-            <span>Sending your booking…</span>
+            <span>Sending…</span>
           </span>
         ) : (
-          <span className="flex items-center justify-between w-full">
-            <span>Send Booking Request</span>
-            <span className="badge w-7 h-7" aria-hidden="true">→</span>
-          </span>
+          <>
+            <span>Send</span>
+            <span aria-hidden="true">↗</span>
+          </>
         )}
       </button>
 
-      <p className="text-[11px] text-center text-fg/50 mono">
-        We reply within 24 hours · Confidential &amp; direct
+      <p className="text-[11px] text-center text-fg/50">
+        We reply within 24 hours · We only use your details to reply to you.
       </p>
 
       {/* ── Dev-only test button ── */}
@@ -479,12 +497,12 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
               name: 'Test Client', email: 'arshdevstudio@gmail.com',
               countryCode: '+91', phone: '9925479830',
               package: 'Starter (Landing Page)',
-              timeline: 'Within 1 month', callTime: 'Evenings 6–9 PM IST',
-              details: 'This is a dev test booking to verify the pipeline.', location: 'Vadodara, India',
+              callTime: 'Evenings 6–9 PM IST',
+              location: 'Vadodara, India',
               heardFrom: 'Google Search', website: '',
             });
           }}
-          className="btn btn-outline text-[11px] py-1.5 px-3 opacity-50 hover:opacity-100 border-dashed"
+          className="btn btn-outline text-[11px] py-1.5 px-3 opacity-50 hover:opacity-100 border-dashed self-center"
         >
           🧪 Dev: Fill test data
         </button>

@@ -898,6 +898,76 @@ select.input { appearance: none; background-image: url("data:image/svg+xml,%3Csv
 .spinner { width: 1rem; height: 1rem; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* ───────────── Booking Form (Editorial Pill Layout) ───────────── */
+.book-form .input {
+  background: rgb(var(--bg) / 0.55);
+  border-color: rgb(var(--fg) / 0.16);
+  border-radius: 0.75rem;
+  min-height: 2.85rem;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.9rem;
+}
+.book-form .input:focus {
+  border-color: var(--book-accent, #E3B857);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--book-accent, #E3B857) 25%, transparent);
+}
+.book-form .field label,
+.book-form .lbl {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: rgb(var(--fg) / 0.88);
+  margin-bottom: 0.45rem;
+}
+.pill-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.48rem 0.95rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: rgb(var(--fg) / 0.82);
+  background: transparent;
+  border: 1px solid rgb(var(--fg) / 0.18);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.15s;
+}
+.pill-chip:hover {
+  border-color: rgb(var(--fg) / 0.45);
+  color: rgb(var(--fg));
+}
+.pill-chip.on {
+  border-color: var(--book-accent, #E3B857);
+  background: color-mix(in srgb, var(--book-accent, #E3B857) 18%, transparent);
+  color: rgb(var(--fg));
+  font-weight: 600;
+}
+.btn-book {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.5rem;
+  border-radius: 9999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  background: var(--book-accent, #E3B857);
+  color: #1A1818;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s;
+}
+.btn-book:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+.btn-book:active:not(:disabled) {
+  transform: scale(0.99);
+}
+.btn-book:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
 /* ───────────── footer & back to top ───────────── */
 .footer { border-radius: 2rem 2rem 0 0; background: #1A1818; color: #E8E4E0; }
 [data-theme='dark'] .footer { background: #0F0E0E; box-shadow: inset 0 1px 0 rgba(232, 228, 224, .1); }
