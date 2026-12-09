@@ -219,7 +219,7 @@ function doPost(e) {
 // ── Email builders ───────────────────────────────────────────
 
 function _sendOwnerEmail({ bookingId, name, email, phone, service, data }) {
-  const waText = encodeURIComponent(`Hi ${name}! Saw your booking (${bookingId}) on ARSH.DEV — wanted to connect!`);
+  const waText = encodeURIComponent(`Hi ${name}! Saw your booking (${bookingId}) on ARSHSTUDIO.DEV — wanted to connect!`);
   const waLink = `https://wa.me/${WHATSAPP_NUM}?text=${waText}`;
 
   const html = `
@@ -254,7 +254,7 @@ function _sendOwnerEmail({ bookingId, name, email, phone, service, data }) {
 <div class="card">
   <div class="header">
     <h1>📋 New Booking — ${esc(service)}</h1>
-    <p class="sub">ARSH.DEV Agency Booking System</p>
+    <p class="sub">ARSHSTUDIO.DEV Agency Booking System</p>
     <span class="badge">${esc(bookingId)}</span>
   </div>
   <div class="body">
@@ -276,7 +276,7 @@ function _sendOwnerEmail({ bookingId, name, email, phone, service, data }) {
     <div class="details-box">${esc(data.details)}</div>` : ''}
   </div>
   <div class="actions">
-    <a href="mailto:${esc(email)}?subject=Re: Your ARSH.DEV booking (${esc(bookingId)})" class="btn btn-reply">✉️ Reply to Client</a>
+    <a href="mailto:${esc(email)}?subject=Re: Your ARSHSTUDIO.DEV booking (${esc(bookingId)})" class="btn btn-reply">✉️ Reply to Client</a>
     <a href="${waLink}" class="btn btn-wa">💬 WhatsApp</a>
   </div>
   <div class="footer">Booking ID: ${esc(bookingId)} · Received at ${istNow()}</div>
@@ -292,7 +292,7 @@ function _sendOwnerEmail({ bookingId, name, email, phone, service, data }) {
     {
       htmlBody: html,
       replyTo: email,
-      name: 'ARSH.DEV Booking System',
+      name: 'ARSHSTUDIO.DEV Booking System',
     }
   );
 }
@@ -312,11 +312,11 @@ function _sendClientReply({ bookingId, name, email, service }) {
     '4. Custom proposal within 48 hours of the call\n\n' +
     'Any questions? Just reply to this email.\n\n' +
     'Krishna\n' +
-    'ARSH.DEV\n' +
+    'ARSHSTUDIO.DEV\n' +
     'arshdevstudio@gmail.com\n' +
     '+91 99254 79830';
 
-  const subject = 'Your enquiry with ARSH.DEV — ' + bookingId;
+  const subject = 'Your enquiry with ARSHSTUDIO.DEV — ' + bookingId;
 
   // Prefer Brevo Transactional API (much better inbox delivery than GmailApp)
   // Store your key in Apps Script: Project Settings > Script Properties > BREVO_API_KEY
@@ -331,9 +331,9 @@ function _sendClientReply({ bookingId, name, email, service }) {
           'api-key': brevoKey,
         },
         payload: JSON.stringify({
-          sender: { name: 'Krishna from ARSH.DEV', email: OWNER_EMAIL },
+          sender: { name: 'Krishna from ARSHSTUDIO.DEV', email: OWNER_EMAIL },
           to: [{ email: email, name: name }],
-          replyTo: { email: OWNER_EMAIL, name: 'ARSH.DEV Studio' },
+          replyTo: { email: OWNER_EMAIL, name: 'ARSHSTUDIO.DEV Studio' },
           subject: subject,
           textContent: plainText,
         }),

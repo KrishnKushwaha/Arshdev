@@ -7,8 +7,8 @@
  */
 
 export const BRAND = {
-  name: 'ARSH.DEV',
-  legalName: 'ARSH.DEV Studio',
+  name: 'ARSHSTUDIO.DEV',
+  legalName: 'ARSHSTUDIO.DEV Studio',
   foundedLocation: 'Vadodara, Gujarat, India',
   reach: 'India · Remote-first, Worldwide',
   targetAudience: 'Startups, small businesses, creator brands, and global enterprises',
@@ -286,20 +286,20 @@ export const BRAND = {
    * 5. ABOUT US (Confident, human, local-to-global paragraph)
    * ───────────────────────────────────────────────────────────────────────── */
   aboutUs:
-    'Headquartered in Vadodara, Gujarat, ARSH.DEV is an independent multidisciplinary studio uniting engineering precision with cinematic storytelling, brand design, and growth marketing. We don’t outsource or juggle bloated handoffs; whether partnering with visionary startups in India or scaling digital products for creators and companies across the US, UK, and Europe, our core team builds directly with you from raw concept to finished release.',
+    'Headquartered in Vadodara, Gujarat, ARSHSTUDIO.DEV is an independent multidisciplinary studio uniting engineering precision with cinematic storytelling, brand design, and growth marketing. We don’t outsource or juggle bloated handoffs; whether partnering with visionary startups in India or scaling digital products for creators and companies across the US, UK, and Europe, our core team builds directly with you from raw concept to finished release.',
 
   /* ─────────────────────────────────────────────────────────────────────────
    * 6. SEO METADATA (Under 60 chars title, under 160 chars description)
    * ───────────────────────────────────────────────────────────────────────── */
   seo: {
-    metaTitle: 'ARSH.DEV — Websites, Video, Design & Growth', // 44 characters (< 60)
+    metaTitle: 'ARSHSTUDIO.DEV — Websites, Video, Design & Growth', // 50 characters (< 60)
     metaDescription:
-      'ARSH.DEV is a creative studio crafting websites, videos, brand design, and digital marketing for ambitious teams in India and worldwide.', // 137 characters (< 160)
+      'ARSHSTUDIO.DEV is a creative studio crafting websites, videos, brand design, and digital marketing for ambitious teams in India and worldwide.', // 143 characters (< 160)
     themeColors: {
       light: '#E8E4E0',
       dark: '#1A1818'
     },
-    canonicalUrl: 'https://arsh.dev',
+    canonicalUrl: 'https://arshstudio.dev',
     ogImage: '/og.svg'
   },
 

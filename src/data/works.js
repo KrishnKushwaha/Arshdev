@@ -145,7 +145,7 @@ export const COUNTRY_CODES = [
 /* About section. Leave TEAM empty to hide the team cards. */
 export const ABOUT = {
   lines: [
-    'ARSH.DEV is a small creative and technical studio.',
+    'ARSHSTUDIO.DEV is a small creative and technical studio.',
     'We write the code, cut the film, draw the mark and ship the app, so you only ever talk to one team.',
     'Remote-first, working with founders and brands worldwide.',
   ],

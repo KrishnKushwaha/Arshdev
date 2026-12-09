@@ -430,13 +430,13 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
           <p className="text-sm text-red-500 font-medium">⚠️ {errorMsg}</p>
           <div className="flex flex-wrap gap-2 mt-1">
             <a
-              href={`mailto:arshdevstudio@gmail.com?subject=Booking inquiry – ${encodeURIComponent(service)}&body=Hi ARSH.DEV team, I'd like to book ${encodeURIComponent(service)}.`}
+              href={`mailto:arshdevstudio@gmail.com?subject=Booking inquiry – ${encodeURIComponent(service)}&body=Hi ARSHSTUDIO.DEV team, I'd like to book ${encodeURIComponent(service)}.`}
               className="btn btn-outline text-xs py-2 px-3"
             >
               ✉️ Email us directly
             </a>
             <a
-              href={`https://wa.me/919925479830?text=${encodeURIComponent(`Hi! I want to book ${service} from ARSH.DEV website.`)}`}
+              href={`https://wa.me/919925479830?text=${encodeURIComponent(`Hi! I want to book ${service} from ARSHSTUDIO.DEV website.`)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-outline text-xs py-2 px-3"
