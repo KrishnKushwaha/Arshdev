@@ -101,6 +101,7 @@ export const SERVICES = [
       { title: 'Lifestyle Fitness', client: 'Social Ad · Banner', tools: ['Photoshop'], kind: 'grid', thumb: '/works/graphic/design-1.jpg' },
       { title: 'Natural Onion Oil', client: 'Packaging & Mockup', tools: ['Photoshop', 'Illustrator'], kind: 'poster', thumb: '/works/graphic/design-2.jpg' },
       { title: 'Headphones Campaign', client: 'Product Ad Poster', tools: ['Photoshop'], kind: 'poster', thumb: '/works/graphic/design-3.jpg' },
+      { title: 'Joker Poster', client: 'Movie Poster · Manipulation', tools: ['Photoshop'], kind: 'poster', thumb: '/works/graphic/design-4.jpg' },
     ],
   },
   {
