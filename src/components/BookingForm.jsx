@@ -334,7 +334,7 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
 
         <div className="field">
           <label htmlFor={`${uid}-location`}>
-            Country / City <span className="text-fg/40 font-normal">(optional)</span>
+            Country / City
           </label>
           <input
             id={`${uid}-location`}
@@ -380,7 +380,7 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
       {/* ── Row 4: Package (Pill chips) ── */}
       <div className="field">
         <span className="lbl">
-          Package <span className="text-fg/40 font-normal">(optional)</span>
+          Package
         </span>
         <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Package">
           {pkgOptions.map((pkg) => {
@@ -405,7 +405,7 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="field">
           <label htmlFor={`${uid}-calltime`}>
-            Preferred Call Time <span className="text-fg/40 font-normal">(optional)</span>
+            Preferred Call Time
           </label>
           <input
             id={`${uid}-calltime`}
@@ -419,7 +419,7 @@ export default function BookingForm({ service: serviceProp, sourceRoom = '', onS
 
         <div className="field">
           <label htmlFor={`${uid}-heard`}>
-            How did you hear about us? <span className="text-fg/40 font-normal">(optional)</span>
+            How did you hear about us?
           </label>
           <select
             id={`${uid}-heard`}
