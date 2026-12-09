@@ -36,7 +36,7 @@ export default function Hero({ onOpenBooking }) {
 
           <h1 className="hero-h1 text-fg tracking-tight">
             <span className="line">
-              <span style={{ '--d': '250ms' }}>We are {AGENCY.name}.</span>
+              <span style={{ '--d': '250ms' }}>We are {AGENCY.name}</span>
             </span>
             <span className="line mt-1.5">
               <span className="soft" style={{ '--d': '380ms' }}>
