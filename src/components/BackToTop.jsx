@@ -32,7 +32,7 @@ export default function BackToTop() {
       aria-label="Back to top"
       title="Back to top"
     >
-      <svg className="ring" viewBox="0 0 52 52" aria-hidden="true">
+      <svg className="totop-ring" viewBox="0 0 52 52" aria-hidden="true">
         <circle cx="26" cy="26" r="24" />
       </svg>
       <svg
