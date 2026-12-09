@@ -166,21 +166,24 @@ export default function Room({ service, onClose, animateIn = true }) {
 
         {/* Part 3: Booking section */}
         <div id="book" className="pt-16 sm:pt-20 border-t border-line room-reveal-item">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="eyebrow mb-2">Ready to start?</span>
-            <h3 className="text-3xl sm:text-5xl font-bold tracking-tight text-fg mb-3">
-              Book our {service.label} team
-            </h3>
-            <p className="text-fg/70 text-sm sm:text-base">
-              Tell us about your project. The service tag is pre-selected for you.
-            </p>
-          </div>
+          <div className="max-w-2xl mx-auto bg-panel rounded-3xl p-6 sm:p-9 shadow-2xl border border-line">
+            <div className="mb-6">
+              <span className="eyebrow mb-2">Book our {service.label} team</span>
+              <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-fg leading-tight">
+                Tell us about{' '}
+                <span className="font-serif italic font-normal text-fg/65">your project.</span>
+              </h3>
+              <p className="text-xs sm:text-sm text-fg/65 mt-1.5">
+                Leave your details and we&apos;ll get back to you within 24 hours.
+              </p>
+            </div>
 
-          <BookingForm
+            <BookingForm
               service={service.label}
               sourceRoom={`#${service.hash}`}
               onSubmitted={() => {}}
             />
+          </div>
         </div>
       </div>
     </div>
