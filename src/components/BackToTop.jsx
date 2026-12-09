@@ -23,7 +23,10 @@ export default function BackToTop() {
   return (
     <button
       type="button"
-      onClick={() => scrollTo(0)}
+      onClick={(e) => {
+        e.currentTarget.blur();
+        scrollTo(0);
+      }}
       className={`totop ${show ? 'show' : ''}`}
       style={{ '--p': progress }}
       aria-label="Back to top"
