@@ -8,7 +8,7 @@
    • Video projects: `video` is an .mp4 URL (hover preview), `poster` the still.
    • App projects: `screens` is an array of 1-3 phone screenshots.
    ═══════════════════════════════════════════════════════════════════════════ */
-import { siteShot, videoPoster, designArt } from '../lib/placeholder.js';
+import { siteShot, designArt } from '../lib/placeholder.js';
 import { BRAND, DOORS_CONFIG, ACCENT_COLORS } from '../config/brand.js';
 
 export const AGENCY = {
@@ -69,14 +69,7 @@ export const SERVICES = [
     intro:
       'Reels, YouTube, ads and brand films. We cut for pace, colour-grade for mood and design sound so every frame earns its place.',
     points: ['Short-form reels', 'YouTube long-form', 'Ads & brand films', 'Colour & sound'],
-    projects: [
-      { title: 'Summer Drop', client: 'Fashion ad · 30s', tools: ['Premiere Pro', 'DaVinci'], video: 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', poster: videoPoster('blaze', C.video, 'Summer Drop') },
-      { title: 'Into the Wild', client: 'Travel vlog', tools: ['Final Cut', 'After Effects'], video: 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4', poster: videoPoster('escape', C.video, 'Into the Wild') },
-      { title: 'Launch Day', client: 'Product reel', tools: ['Premiere Pro', 'AE'], video: 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4', poster: videoPoster('fun', C.video, 'Launch Day') },
-      { title: 'Ride Out', client: 'Brand film', tools: ['DaVinci Resolve'], video: 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4', poster: videoPoster('joy', C.video, 'Ride Out') },
-      { title: 'Bloom', client: 'Music visual', tools: ['After Effects'], video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4', poster: videoPoster('bloom', C.video, 'Bloom') },
-      { title: 'Meltdown', client: 'YouTube series', tools: ['Premiere Pro'], video: 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4', poster: videoPoster('melt', C.video, 'Meltdown') },
-    ],
+    projects: [],
   },
   {
     id: DOORS_CONFIG[2].id,

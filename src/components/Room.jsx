@@ -148,19 +148,21 @@ export default function Room({ service, onClose, animateIn = true }) {
           </div>
         </div>
 
-        {/* Part 2: Project Gallery */}
-        <div className="mb-24 sm:mb-36 room-reveal-item">
-          <div className="flex items-center justify-between pb-4 mb-8 border-b border-line">
-            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-fg">
-              Selected Work
-            </h3>
-            <span className="mono text-xs text-fg/50">
-              0{service.projects.length} Projects
-            </span>
-          </div>
+        {/* Part 2: Project Gallery (only shown when projects exist) */}
+        {service.projects?.length > 0 && (
+          <div className="mb-24 sm:mb-36 room-reveal-item">
+            <div className="flex items-center justify-between pb-4 mb-8 border-b border-line">
+              <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-fg">
+                Selected Work
+              </h3>
+              <span className="mono text-xs text-fg/50">
+                0{service.projects.length} Projects
+              </span>
+            </div>
 
-          <WorkGallery service={service} />
-        </div>
+            <WorkGallery service={service} />
+          </div>
+        )}
 
         {/* Part 3: Booking section */}
         <div id="book" className="pt-16 sm:pt-20 border-t border-line room-reveal-item">
