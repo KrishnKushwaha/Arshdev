@@ -94,42 +94,61 @@ function WebCard({ project, accent }) {
   );
 }
 
-/* 2. Video Editing Card: Video player with play on hover */
+/* 2. Video Editing Card: Video player with play on hover + click-to-toggle with sound */
 function VideoCard({ project, accent }) {
   const videoRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isClickedPlay, setIsClickedPlay] = useState(false);
 
   const handleMouseEnter = () => {
-    if (videoRef.current) {
+    if (videoRef.current && !isClickedPlay) {
+      videoRef.current.muted = true;
       videoRef.current.play().catch(() => {});
       setIsPlaying(true);
     }
   };
 
   const handleMouseLeave = () => {
-    if (videoRef.current) {
+    if (videoRef.current && !isClickedPlay) {
       videoRef.current.pause();
       videoRef.current.currentTime = 0;
       setIsPlaying(false);
     }
   };
 
+  const handleClick = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (isClickedPlay && !v.paused) {
+      v.pause();
+      setIsPlaying(false);
+      setIsClickedPlay(false);
+    } else {
+      v.muted = false;
+      v.play().catch(() => {});
+      setIsPlaying(true);
+      setIsClickedPlay(true);
+    }
+  };
+
   return (
     <div
-      className="card flex flex-col group"
+      className="card flex flex-col group cursor-pointer"
       style={{ '--accent-hex': accent }}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      onClick={handleClick}
     >
       <div className="aspect-video relative overflow-hidden bg-black">
         <video
           ref={videoRef}
-          src={project.video}
+          src={`${project.video}#t=0.1`}
           poster={project.poster}
-          muted
+          muted={!isClickedPlay}
+          controls={isClickedPlay}
           playsInline
           loop
-          preload="none"
+          preload="metadata"
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
 

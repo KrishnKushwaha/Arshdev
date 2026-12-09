@@ -69,7 +69,14 @@ export const SERVICES = [
     intro:
       'Reels, YouTube, ads and brand films. We cut for pace, colour-grade for mood and design sound so every frame earns its place.',
     points: ['Short-form reels', 'YouTube long-form', 'Ads & brand films', 'Colour & sound'],
-    projects: [],
+    projects: [
+      {
+        title: 'Showreel Cut',
+        client: 'Video Edit · Reference',
+        tools: ['Premiere Pro', 'After Effects'],
+        video: '/works/video/reel-1.mp4',
+      },
+    ],
   },
   {
     id: DOORS_CONFIG[2].id,
