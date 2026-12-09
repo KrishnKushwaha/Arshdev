@@ -51,7 +51,7 @@ function WebCard({ project, accent }) {
           <i />
           <i />
           <span className="text-[10px] text-fg/40 ml-2 font-mono truncate">
-            {project.title.toLowerCase().replace(/\s+/g, '')}.com
+            {project.domain || `${project.title.toLowerCase().replace(/\s+/g, '')}.com`}
           </span>
         </div>
         <div className="aspect-[16/10] overflow-hidden bg-surface relative">
@@ -73,9 +73,9 @@ function WebCard({ project, accent }) {
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs font-semibold px-2.5 py-1 rounded-full bg-fg/5 hover:bg-fg/10 text-fg transition-colors flex items-center gap-1"
-              aria-label={`Visit live site for ${project.title}`}
+              aria-label={`${project.ctaLabel || 'Visit'} ${project.title}`}
             >
-              <span>Visit</span>
+              <span>{project.ctaLabel || 'Visit'}</span>
               <span>↗</span>
             </a>
           </div>
