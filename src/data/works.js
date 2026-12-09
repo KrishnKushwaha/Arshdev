@@ -76,6 +76,12 @@ export const SERVICES = [
         tools: ['CapCut'],
         video: '/works/video/reel-1.mp4',
       },
+      {
+        title: 'Reel Edit 02',
+        client: 'Video Edit · Reference',
+        tools: ['CapCut'],
+        video: '/works/video/reel-2.mp4',
+      },
     ],
   },
   {
