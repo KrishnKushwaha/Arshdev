@@ -475,7 +475,7 @@ img { max-width: none; }
   inset: 0;
   border-radius: inherit;
   background: #000;
-  opacity: calc(var(--o, 0) * .5);
+  opacity: calc(var(--o, 0) * .18);
   pointer-events: none;
 }
 
@@ -845,7 +845,10 @@ img { max-width: none; }
   .doorway {
     min-height: 310px;
   }
-  .doors.focus .unit:not(.on) .doorway { opacity: .5; }
+  .doors.focus .unit:not(.on) {
+    opacity: 0.85 !important;
+    transform: none !important;
+  }
 }
 .dots i { display: block; width: .4rem; height: .4rem; border-radius: 999px; background: rgb(var(--fg) / .2); transition: width .35s cubic-bezier(.16, 1, .3, 1), background .35s; }
 .dots i.on { width: 1.3rem; background: rgb(var(--fg)); }

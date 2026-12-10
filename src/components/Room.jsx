@@ -14,7 +14,6 @@ import { TRANSITION_CONFIG } from './CinematicTransition';
 export default function Room({ service, onClose, animateIn = true }) {
   const containerRef = useRef(null);
   const contentRef = useRef(null);
-  const hasAnimatedIn = useRef(false);
 
   /* ── Lock scroll, Escape key ────────────────────────────────── */
   useEffect(() => {
@@ -35,51 +34,53 @@ export default function Room({ service, onClose, animateIn = true }) {
 
   /* ── Animate room in once it is visible ────────────────────── */
   useEffect(() => {
-    if (!animateIn || hasAnimatedIn.current || !containerRef.current) return;
-    hasAnimatedIn.current = true;
+    if (!animateIn || !containerRef.current) return;
 
     const cfg = TRANSITION_CONFIG;
     const container = containerRef.current;
-    const contentItems = contentRef.current
-      ? contentRef.current.querySelectorAll('.room-reveal-item')
-      : [];
 
-    // Start invisible
-    gsap.set(container, { opacity: 0, scale: cfg.roomInitialScale, willChange: 'transform, opacity' });
+    const ctx = gsap.context(() => {
+      const contentItems = contentRef.current
+        ? contentRef.current.querySelectorAll('.room-reveal-item')
+        : [];
 
-    const tl = gsap.timeline({
-      onComplete: () => {
-        gsap.set(container, { clearProps: 'willChange' });
-        // Move focus into room heading after reveal
-        container.querySelector('[data-room-heading]')?.focus();
-      },
-    });
+      // Start subtle scale settle without flashing to black
+      gsap.set(container, { opacity: 0, scale: cfg.roomInitialScale, willChange: 'transform, opacity' });
 
-    // Room settle
-    tl.to(container, {
-      opacity: 1,
-      scale: 1,
-      duration: cfg.roomRevealDuration,
-      ease: 'power3.out',
-    });
-
-    // Content stagger
-    if (contentItems.length > 0) {
-      tl.fromTo(
-        contentItems,
-        { opacity: 0, y: 22 },
-        {
-          opacity: 1,
-          y: 0,
-          stagger: cfg.roomContentStagger,
-          duration: 0.5,
-          ease: 'power3.out',
+      const tl = gsap.timeline({
+        onComplete: () => {
+          gsap.set(container, { clearProps: 'willChange' });
+          // Move focus into room heading after reveal
+          container.querySelector('[data-room-heading]')?.focus();
         },
-        `-=${cfg.roomRevealDuration * 0.4}`
-      );
-    }
+      });
 
-    return () => tl.kill();
+      // Room settle
+      tl.to(container, {
+        opacity: 1,
+        scale: 1,
+        duration: 0.35,
+        ease: 'power3.out',
+      });
+
+      // Content stagger
+      if (contentItems.length > 0) {
+        tl.fromTo(
+          contentItems,
+          { opacity: 0, y: 22 },
+          {
+            opacity: 1,
+            y: 0,
+            stagger: cfg.roomContentStagger,
+            duration: 0.45,
+            ease: 'power3.out',
+          },
+          '-=0.18'
+        );
+      }
+    }, containerRef);
+
+    return () => ctx.revert();
   }, [animateIn]);
 
   if (!service) return null;

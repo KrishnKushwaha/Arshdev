@@ -232,12 +232,12 @@ const CinematicTransition = forwardRef(function CinematicTransition(
     // ── Label 0.00 : start ────────────────────────────────────────────
     tl.addLabel('start', 0);
 
-    // ── Label 0.25 : dim ─────────────────────────────────────────────
-    tl.addLabel('dim', cfg.dimStartTime);
+    // ── Label 0.15 : dim (lighter & gentler on mobile so it never blacks out) ──
+    tl.addLabel('dim', mobile ? cfg.dimStartTime + 0.12 : cfg.dimStartTime);
     tl.fromTo(
       dimRef.current,
       { opacity: 0 },
-      { opacity: cfg.dimTargetOpacity, duration: cfg.dimDuration, ease: 'power2.inOut' },
+      { opacity: mobile ? 0.65 : cfg.dimTargetOpacity, duration: cfg.dimDuration, ease: 'power2.inOut' },
       'dim'
     );
 

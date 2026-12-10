@@ -115,10 +115,10 @@ export default function App() {
 
   }, [appState, prefersReduced]);
 
-  /* ── Flash peak callback – mount Room behind the flash ─────────── */
+  /* ── Flash peak callback – mount & reveal Room behind the flash ── */
   const handleFlashPeak = useCallback(() => {
     setRoomService(cinemaService);
-    setRoomAnimateIn(false); // don't animate yet – wait for overlay removal
+    setRoomAnimateIn(true);
   }, [cinemaService]);
 
   /* ── Cinematic skip / complete ────────────────────────────────── */
