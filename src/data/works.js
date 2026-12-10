@@ -63,11 +63,6 @@ export const SERVICES = [
         link: 'https://drive.google.com/file/d/13Hww8XvZX3hgWlz0E4ucBXCXAb9n0hUm/view',
         thumb: '/works/web/fake-profile-detection.webp',
       },
-      { title: 'Northwind Studio', client: 'Architecture firm', tools: ['Next.js', 'GSAP', 'Sanity'], link: 'https://example.com', thumb: siteShot('nw', C.web, 'Northwind') },
-      { title: 'Kova Coffee', client: 'E-commerce', tools: ['Shopify', 'Liquid', 'Figma'], link: 'https://example.com', thumb: siteShot('kova', C.web, 'Kova Coffee') },
-      { title: 'Ledgerly', client: 'SaaS dashboard', tools: ['React', 'Tailwind', 'Supabase'], link: 'https://example.com', thumb: siteShot('ledger', C.web, 'Ledgerly') },
-      { title: 'Atlas Travel', client: 'Booking platform', tools: ['Next.js', 'Stripe'], link: 'https://example.com', thumb: siteShot('atlas', C.web, 'Atlas') },
-      { title: 'Mira Clinic', client: 'Healthcare', tools: ['Webflow', 'Lottie'], link: 'https://example.com', thumb: siteShot('mira', C.web, 'Mira Clinic') },
     ],
   },
   {
