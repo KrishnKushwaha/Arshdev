@@ -46,6 +46,23 @@ export const SERVICES = [
       'From a sharp landing page to a full web app: we design, build and launch sites that load fast, rank well and turn visitors into customers.',
     points: ['Design & development', 'Next.js, React, Webflow', 'SEO & performance', 'Launch & care'],
     projects: [
+      {
+        title: 'Reva Agro & Fisheries',
+        client: 'Agro & Seafood Exports · Reference',
+        domain: 'revaagroandfisheries.com',
+        tools: ['Web Design', 'Product Catalog', 'Responsive'],
+        link: 'https://www.revaagroandfisheries.com/',
+        thumb: '/works/web/reva-agro.png',
+      },
+      {
+        title: 'Fake Profile Detection',
+        client: 'AI Instagram Analyzer · Reference',
+        domain: 'drive.google.com/demo',
+        ctaLabel: 'Demo',
+        tools: ['Django', 'Python', 'AI / ML'],
+        link: 'https://drive.google.com/file/d/13Hww8XvZX3hgWlz0E4ucBXCXAb9n0hUm/view',
+        thumb: '/works/web/fake-profile-detection.webp',
+      },
       { title: 'Northwind Studio', client: 'Architecture firm', tools: ['Next.js', 'GSAP', 'Sanity'], link: 'https://example.com', thumb: siteShot('nw', C.web, 'Northwind') },
       { title: 'Kova Coffee', client: 'E-commerce', tools: ['Shopify', 'Liquid', 'Figma'], link: 'https://example.com', thumb: siteShot('kova', C.web, 'Kova Coffee') },
       { title: 'Ledgerly', client: 'SaaS dashboard', tools: ['React', 'Tailwind', 'Supabase'], link: 'https://example.com', thumb: siteShot('ledger', C.web, 'Ledgerly') },
