@@ -475,7 +475,7 @@ img { max-width: none; }
   inset: 0;
   border-radius: inherit;
   background: #000;
-  opacity: calc(var(--o, 0) * .18);
+  opacity: calc(var(--o, 0) * .08);
   pointer-events: none;
 }
 
@@ -846,7 +846,10 @@ img { max-width: none; }
     min-height: 310px;
   }
   .doors.focus .unit:not(.on) {
-    opacity: 0.85 !important;
+    opacity: 0.92 !important;
+    transform: none !important;
+  }
+  .doors.focus .unit.on {
     transform: none !important;
   }
 }

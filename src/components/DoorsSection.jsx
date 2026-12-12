@@ -85,7 +85,15 @@ export default function DoorsSection({ onSelectDoor, activeDoorId, sectionRef: e
     return () => mm.revert();
   }, []);
 
-  // Handle native touch scroll on mobile to update dots and active label without dimming doors
+  // On mobile, crack open the first door slightly by default so the user sees the 3D depth
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 640 && !hoveredService) {
+      setHoveredService(SERVICES[0]);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Handle native touch scroll on mobile to update dots, active label, and 9° door-crack animation
   const handleMobileScroll = () => {
     const pin = pinRef.current;
     if (!pin) return;
@@ -97,6 +105,7 @@ export default function DoorsSection({ onSelectDoor, activeDoorId, sectionRef: e
     );
     if (idx !== mobileIndex) {
       setMobileIndex(idx);
+      setHoveredService(SERVICES[idx]);
     }
   };
 
@@ -106,6 +115,7 @@ export default function DoorsSection({ onSelectDoor, activeDoorId, sectionRef: e
     const unitWidth = 244;
     pin.scrollTo({ left: idx * unitWidth, behavior: 'smooth' });
     setMobileIndex(idx);
+    setHoveredService(SERVICES[idx]);
   };
 
   const handleDoorClick = (service, coords) => {
