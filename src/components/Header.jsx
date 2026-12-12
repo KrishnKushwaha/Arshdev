@@ -41,21 +41,20 @@ export default function Header({ onOpenBooking, onSelectDoor }) {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-          stuck
-            ? 'bg-bg/85 backdrop-blur-md shadow-[0_1px_0_rgb(var(--fg)/0.08)] py-3'
-            : 'bg-transparent py-5 sm:py-6'
-        }`}
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${stuck
+          ? 'bg-bg/85 backdrop-blur-md shadow-[0_1px_0_rgb(var(--fg)/0.08)] py-3'
+          : 'bg-transparent py-5 sm:py-6'
+          }`}
       >
         <div className="shell flex items-center justify-between gap-4">
           {/* Brand */}
           <button
             type="button"
             onClick={() => handleNav('#home')}
-            className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-fg transition-opacity hover:opacity-80"
+            className="flex items-center gap-2 sm:gap-2.5 text-base sm:text-xl font-bold tracking-tight text-fg transition-opacity hover:opacity-80 min-w-0"
           >
-            <span className="w-2.5 h-2.5 rounded-full bg-fg" />
-            <span>{AGENCY.name}</span>
+            <span className="w-2.5 h-2.5 rounded-full bg-fg shrink-0" />
+            <span className="truncate">{AGENCY.name}</span>
           </button>
 
           {/* Desktop Nav */}

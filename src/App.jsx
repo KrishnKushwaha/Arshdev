@@ -13,6 +13,7 @@ import EnquiryModal from './components/EnquiryModal';
 import CinematicTransition, { TRANSITION_CONFIG } from './components/CinematicTransition';
 import { SERVICES, serviceById, serviceByHash } from './data/works';
 import { initLenis, destroyLenis, scrollTo, stopLenis, startLenis } from './lib/lenis';
+import { Analytics } from '@vercel/analytics/react';
 
 /* ─────────────────────────────────────────────────────────────────────
    STATE MACHINE  (what can happen at any time)
@@ -285,6 +286,8 @@ export default function App() {
         isOpen={bookingModalOpen}
         onClose={() => setBookingModalOpen(false)}
       />
+
+      <Analytics />
     </div>
   );
 }
