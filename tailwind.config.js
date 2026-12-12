@@ -12,6 +12,7 @@ export default {
         bg: 'rgb(var(--bg) / <alpha-value>)',
         fg: 'rgb(var(--fg) / <alpha-value>)',
         surface: 'rgb(var(--surface) / <alpha-value>)',
+        panel: 'rgb(var(--panel) / <alpha-value>)',
         line: 'rgb(var(--fg) / 0.12)',
         accent: 'rgb(var(--accent) / <alpha-value>)',
       },
