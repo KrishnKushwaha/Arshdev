@@ -7,9 +7,9 @@ export default defineConfig({
     target: 'es2020',
     rollupOptions: {
       output: {
-        manualChunks: {
-          gsap: ['gsap'],
-          motion: ['framer-motion'],
+        manualChunks(id) {
+          if (id.includes('node_modules/gsap')) return 'gsap';
+          if (id.includes('node_modules/framer-motion')) return 'motion';
         },
       },
     },
